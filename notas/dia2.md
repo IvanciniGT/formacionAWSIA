@@ -542,3 +542,36 @@ Pies llegados a este punto, ya solo nos queda ver como AWS puede ayudarme con to
 - Extraer información de un texto: Predecir
 - Generar un audio de un texto: Generar
 - Generar un texto de un audio: Generar
+
+---
+
+# Qué es AWS?
+
+El cloud de AWS.
+¿Qué es un cloud?
+
+CLOUD = CONJUNTO DE SERVICIOS QUE UNA EMPRESA IT ofrece via internet mediante un modelo de pago por uso (no es obligatorio pero es lo habitual), y consumido mediante un modelo de AUTOSERVICIO.
+
+SERVICIOS DE MUCHOS TIPOS:
+- IaaS (Infrastructure as a Service)
+- PaaS (Platform as a Service)
+- SaaS (Software as a Service)
+- ...
+
+
+
+
+-------------------------------------------------------------
+|                  SimulatePrincipalPolicy                  |
++------------------------------------------------+----------+
+|  translate:TranslateText                       |  allowed |
+|  comprehend:DetectEntities                     |  allowed |
+|  polly:SynthesizeSpeech                        |  allowed |
+|  rekognition:DetectLabels                      |  allowed |
+|  textract:AnalyzeDocument                      |  allowed |
+|  transcribe:StartStreamTranscriptionWebSocket  |  allowed |
+|  bedrock:InvokeModel                           |  allowed |
+|  bedrock:CreateGuardrail                       |  allowed |
+|  cloudshell:CreateSession                      |  allowed |
++------------------------------------------------+----------+
+~ $ 

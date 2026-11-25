@@ -1,0 +1,58 @@
+<speak>
+<amazon:effect name="drc">
+<mark name="intro"/>
+<p>
+  <s>Good morning, and welcome to day three of the artificial intelligence course on <sub alias="Amazon Web Services">AWS</sub>.</s>
+  <s>The voice you are hearing today is not your instructor's.<break time="800ms"/> It's mine.</s>
+  <s>My name is <prosody rate="slow">Polly</prosody>, and I turn text into speech.</s>
+</p>
+
+<mark name="pausas"/>
+<p>
+  <s>Let's start with pauses.</s>
+  <s>One.<break time="500ms"/> Two.<break time="1s"/> Three.<break strength="x-strong"/> And that's it.</s>
+  <s>Notice how I breathe a little longer between paragraphs than between sentences.</s>
+</p>
+
+<mark name="prosodia"/>
+<p>
+  <s><prosody rate="x-slow">I can speak very slowly, like a Monday morning before coffee.</prosody></s>
+  <s><prosody rate="x-fast">Or very fast, like the fine print read at the end of a radio commercial.</prosody></s>
+  <s><prosody volume="x-soft">I can lower my voice to tell you a secret:</prosody> <prosody volume="x-loud">the cloud is just someone else's computer.</prosody></s>
+</p>
+
+<mark name="idiomas"/>
+<p>
+  <s>I can also switch languages without blinking.</s>
+  <s>Your instructor says <lang xml:lang="es-ES">inteligencia artificial</lang>, I say artificial intelligence.</s>
+  <s>And if something doesn't work the first time, <lang xml:lang="fr-FR">c'est la vie</lang>.</s>
+</p>
+
+<mark name="siglas"/>
+<p>
+  <s>I know all the acronyms: <say-as interpret-as="characters">SSML</say-as>, <say-as interpret-as="characters">LLM</say-as> and <say-as interpret-as="characters">API</say-as>.</s>
+  <s>Some people say <say-as interpret-as="characters">SQL</say-as>, others say <sub alias="sequel">SQL</sub>. I say both, to keep everyone happy.</s>
+</p>
+
+<mark name="numeros"/>
+<p>
+  <s>I'm a bit picky about numbers.</s>
+  <s><say-as interpret-as="cardinal">1234</say-as> is not the same as <say-as interpret-as="digits">1234</say-as>.</s>
+  <s>You finished in <say-as interpret-as="ordinal">3</say-as> place.</s>
+  <s>Today is <say-as interpret-as="date" format="mdy">11-25-2026</say-as>, and if anything breaks, call <say-as interpret-as="telephone">555-123-4567</say-as>.</s>
+</p>
+
+<mark name="fonemas"/>
+<p>
+  <s>And when I'm not sure how to pronounce something, you can spell it out for me phonetically.</s>
+  <s>Is it <phoneme alphabet="ipa" ph="ɡɪf">GIF</phoneme>, or <phoneme alphabet="ipa" ph="dʒɪf">GIF</phoneme>? The internet is still arguing.</s>
+  <s>And today's star format is <phoneme alphabet="ipa" ph="ˈdʒeɪsən">JSON</phoneme>.</s>
+</p>
+
+<mark name="cierre"/>
+<p>
+  <s>Remember today's lesson: one way or another, in the end I send <phoneme alphabet="ipa" ph="ˈdʒeɪsən">JSON</phoneme> and I get <phoneme alphabet="ipa" ph="ˈdʒeɪsən">JSON</phoneme> back.</s>
+  <s><prosody rate="slow" volume="loud">Even the marks I've hidden in this audio travel as <phoneme alphabet="ipa" ph="ˈdʒeɪsən">JSON</phoneme>.</prosody></s>
+</p>
+</amazon:effect>
+</speak>

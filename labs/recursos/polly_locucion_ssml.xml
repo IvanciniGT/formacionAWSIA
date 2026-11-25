@@ -1,0 +1,57 @@
+<speak>
+<amazon:effect name="drc">
+<mark name="intro"/>
+<p>
+  <s>Buenos días, y bienvenidos al tercer día del curso de inteligencia artificial en <sub alias="Amazon Web Services">AWS</sub>.</s>
+  <s>Hoy la voz que estáis oyendo no es la de vuestro formador.<break time="800ms"/> Es la mía.</s>
+  <s>Me llamo <prosody rate="slow">Polly</prosody>, y convierto texto en voz.</s>
+</p>
+
+<mark name="pausas"/>
+<p>
+  <s>Empecemos por las pausas.</s>
+  <s>Uno.<break time="500ms"/> Dos.<break time="1s"/> Tres.<break strength="x-strong"/> Y ya está.</s>
+  <s>Fijaos: entre párrafo y párrafo respiro un poco más que entre frase y frase.</s>
+</p>
+
+<mark name="prosodia"/>
+<p>
+  <s><prosody rate="x-slow">Puedo hablar muy despacio, como un lunes a primera hora.</prosody></s>
+  <s><prosody rate="x-fast">O muy deprisa, como quien lee la letra pequeña al final de un anuncio de radio.</prosody></s>
+  <s><prosody volume="x-soft">Puedo bajar la voz para contaros un secreto:</prosody> <prosody volume="x-loud">la nube es el ordenador de otro.</prosody></s>
+</p>
+
+<mark name="idiomas"/>
+<p>
+  <s>También cambio de idioma sin pestañear.</s>
+  <s>Hoy hablaremos de <lang xml:lang="en-US">machine learning</lang>, de <lang xml:lang="en-US">prompt engineering</lang> y de <lang xml:lang="en-US">Retrieval Augmented Generation</lang>.</s>
+  <s>Y si algo no funciona a la primera, <lang xml:lang="fr-FR">c'est la vie</lang>.</s>
+</p>
+
+<mark name="siglas"/>
+<p>
+  <s>Las siglas me las sé todas: <sub alias="ese ese eme ele">SSML</sub>, <sub alias="ele ele eme">LLM</sub> y <say-as interpret-as="characters">API</say-as>.</s>
+  <s>Aunque en la oficina nadie dice <sub alias="ese tres">S3</sub>: todo el mundo dice <lang xml:lang="en-US">S3</lang>.</s>
+</p>
+
+<mark name="numeros"/>
+<p>
+  <s>Con los números tengo mis manías.</s>
+  <s>No es lo mismo <say-as interpret-as="cardinal">1234</say-as> que <say-as interpret-as="digits">1234</say-as>.</s>
+  <s>Hoy es <say-as interpret-as="date" format="dmy">25-11-2026</say-as>, y si algo se rompe, llamad al <say-as interpret-as="telephone">900 123 456</say-as>.</s>
+</p>
+
+<mark name="fonemas"/>
+<p>
+  <s>Y cuando no sé cómo se pronuncia algo, me lo podéis dictar en fonética.</s>
+  <s>Aquí no decimos wifi: decimos <phoneme alphabet="ipa" ph="ˈɡwifi">wifi</phoneme>.</s>
+  <s>Y el formato estrella de hoy no es JSON, es <phoneme alphabet="ipa" ph="ˈʝeison">JSON</phoneme>.</s>
+</p>
+
+<mark name="cierre"/>
+<p>
+  <s>Recordad la lección: sea como fuere, al final mando un <phoneme alphabet="ipa" ph="ˈʝeison">JSON</phoneme> y recibo un <phoneme alphabet="ipa" ph="ˈʝeison">JSON</phoneme>.</s>
+  <s><prosody rate="slow" volume="loud">Hasta las marcas que he escondido en este audio viajan en <phoneme alphabet="ipa" ph="ˈʝeison">JSON</phoneme>.</prosody></s>
+</p>
+</amazon:effect>
+</speak>

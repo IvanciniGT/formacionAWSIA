@@ -48,6 +48,7 @@ Trabajamos todos en la misma cuenta de AWS, cada uno con su usuario.
 | `alumno9`  | José Ignacio L.      |
 | `alumno10` | Víctor A.            |
 | `alumno11` | David D.             |
+| `alumno12` | Raul.                |
 | `alumno16` | Iván O. (formador)   |
 
 Los usuarios `alumno12` a `alumno15` quedan libres.

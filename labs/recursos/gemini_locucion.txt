@@ -1,0 +1,21 @@
+<throat-clearing> Buenos días. <yawn> Perdón, perdón... es que me han despertado para esto. Bienvenidos al tercer día del curso de inteligencia artificial en Amazon Web Services.
+
+<short pause> Sí, ya lo sé. <chuckle> Soy una voz de Google presentando un curso de Amazon. Que no se entere nadie.
+
+Ayer os habló Polly. Muy correcta, muy formal, todo con sus etiquetitas de XML. <sigh> Yo no necesito tanto. A mí me dices cómo quieres que suene, y ya está.
+
+<breath> Empecemos por las pausas. Uno. <short pause> Dos. <long pause> Tres. <phew> Qué tensión.
+
+<whispers> Os voy a contar un secreto... la nube es el ordenador de otro.
+
+<shout> ¡Pero un ordenador muy grande!
+
+<laugh> Vale, vale, me calmo. <breath>
+
+Sé hacer cosas que Polly no sabe. Puedo reírme <giggle>, puedo toser <cough>, e incluso estornudar en mitad de una frase. <sneeze> Perdonad. <tsk> Qué poco profesional.
+
+<gasp> ¡Un momento! ¿Habéis visto la factura de la nube de este mes? <groan> Mejor no miréis.
+
+<snicker> Y ahora, lo importante. Da igual que uséis Amazon, Google o una tostadora con wifi. Sea como fuere, al final mandáis un yéison y recibís un yéison.
+
+<cheer> ¡Y con eso, a trabajar! <yawn> Yo me vuelvo a dormir.
