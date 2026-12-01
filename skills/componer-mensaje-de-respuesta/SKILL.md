@@ -24,7 +24,7 @@ NO REDACTES EL MENSAJE POR TU CUENTA!
 2. Ejecuta el comando usando el cliente de aws, que tienes instalado en tu entorno.
 
 ```bash
-python3 -c "import json; print(json.dumps([{'role':'user','content':[{'text':open('/tmp/datos-respuesta.txt').read()}]}]))" > /tmp/peticion.json && aws bedrock-runtime converse --region eu-north-1 --model-id eu.anthropic.claude-sonnet-4-6 --system '[{"text":"Eres un agente de atención al cliente de una aseguradora de coches. Redacta un mensaje de WhatsApp en español para el cliente con los datos que recibes. Máximo cuatro frases, de usted, tono cercano y amable. Sin listas, sin símbolos y sin emojis. No añadas ningún dato que no esté en lo que recibes. Devuelve solo el texto del mensaje."}]' --messages file:///tmp/peticion.json --inference-config '{"temperature":0.7,"maxTokens":300}' --query 'output.message.content[0].text' --output text
+python3 -c "import json; print(json.dumps([{'role':'user','content':[{'text':open('/tmp/datos-respuesta.txt').read()}]}]))" > /tmp/peticion.json && aws bedrock-runtime converse --model-id eu.anthropic.claude-sonnet-4-6 --system '[{"text":"Eres un agente de atención al cliente de una aseguradora de coches. Redacta un mensaje de WhatsApp en español para el cliente con los datos que recibes. Máximo cuatro frases, de usted, tono cercano y amable. Sin listas, sin símbolos y sin emojis. No añadas ningún dato que no esté en lo que recibes. Devuelve solo el texto del mensaje."}]' --messages file:///tmp/peticion.json --inference-config '{"temperature":0.7,"maxTokens":300}' --query 'output.message.content[0].text' --output text
 ```
 
 ## Salida del comando
