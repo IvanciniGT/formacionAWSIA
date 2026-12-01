@@ -71,19 +71,17 @@ Usa la skill `componer-mensaje-de-respuesta`. Lo que hay que comunicar según la
 - `PEDIR_INFORMACION`: qué datos faltan, uno por uno.
 - `ESCALAR`: disculpas; un responsable le llamará hoy mismo. NO discutas.
 
-## Paso 7. OBLIGATORIO si el idioma del cliente NO es `es`: traduce la respuesta
+## Paso 7. Pasa la respuesta al idioma del cliente (SIEMPRE, no te lo saltes)
 
-Mira cuál es el idioma del cliente:
+1. Guarda el mensaje en español que ha devuelto el paso 6 en `/tmp/caso/respuesta_es.txt`.
+2. Ejecuta este comando TAL CUAL. Él solo mira el idioma del cliente y traduce si hace falta:
 
 ```bash
-cat /tmp/caso/idioma.txt
+IDIOMA=$(cat /tmp/caso/idioma.txt); if [ "$IDIOMA" = es ]; then cp /tmp/caso/respuesta_es.txt /tmp/caso/respuesta.txt; else aws translate translate-text --region eu-west-1 --source-language-code es --target-language-code "$IDIOMA" --text file:///tmp/caso/respuesta_es.txt --query TranslatedText --output text > /tmp/caso/respuesta.txt; fi; echo "IDIOMA: $IDIOMA"; cat /tmp/caso/respuesta.txt
 ```
 
-Si es `es`, salta al paso 8. Si es cualquier otro:
-
-Escribe la respuesta en español en `/tmp/mensaje.txt` y usa la skill `traducir`
-con destino el idioma del cliente.
-El cliente NUNCA debe recibir una respuesta en un idioma que no sea el suyo.
+El comando deja en `/tmp/caso/respuesta.txt` la respuesta definitiva, en el idioma del cliente.
+NO VUELVAS A ESCRIBIR ese fichero después.
 
 ## Paso 8. Guarda el resultado
 

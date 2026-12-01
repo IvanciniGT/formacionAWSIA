@@ -36,7 +36,8 @@ e `ID` por el identificador del caso.
    - Los datos que no se conozcan valen `null`.
    - En `errores` apunta cualquier comando que haya fallado mientras atendías el caso.
 
-2. Escribe en `/tmp/caso/respuesta.txt` el mensaje para el cliente, EN EL IDIOMA DEL CLIENTE.
+2. El mensaje para el cliente, EN EL IDIOMA DEL CLIENTE, tiene que estar en `/tmp/caso/respuesta.txt`.
+   Si el fichero ya existe, NO LO REESCRIBAS: súbelo tal cual está.
 
 ## Comando que debes ejecutar:
 
