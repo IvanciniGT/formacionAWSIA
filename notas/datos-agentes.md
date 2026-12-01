@@ -268,7 +268,100 @@ Con el rol `agente-siniestros-harness` puede:
 Todos los comandos de `aws` hacia los buckets y hacia estos servicios llevan
 `--region eu-west-1`, porque el agente trabaja por defecto en Estocolmo.
 
-## 7. Cómo darle las skills al agente
+## 7. Los comandos que necesita el agente
+
+Son los que tienes que escribir dentro de tus skills. Están todos probados desde
+la consola de un agente con el rol `agente-siniestros-harness`.
+
+En todos, cambia `BUCKET` por el nombre de tu bucket e `ID` por el identificador
+del caso (`wa-01`…).
+
+### Leer un caso
+
+Descarga a `/tmp/ID/` todo lo que ha llegado y enseña qué ficheros hay:
+
+```bash
+mkdir -p /tmp/ID && aws s3 cp s3://BUCKET/entrada/ID/ /tmp/ID/ --recursive --region eu-west-1 && ls /tmp/ID && cat /tmp/ID/meta.json
+```
+
+### Leer la base de datos de clientes
+
+```bash
+aws s3 cp s3://curso-ia-agente-bbdd-820634527231/clientes.json /tmp/clientes.json --region eu-west-1 && cat /tmp/clientes.json
+```
+
+### Guardar un resultado
+
+Sube a la carpeta de salida del caso un fichero que el agente ha escrito antes en
+`/tmp/ID/`:
+
+```bash
+aws s3 cp /tmp/ID/respuesta.txt s3://BUCKET/salida/ID/respuesta.txt --region eu-west-1
+```
+
+### Traducir y detectar el idioma (Translate)
+
+El texto va en un fichero. Cambia `DESTINO` por el código del idioma de destino
+(`es`, `en`, `fr`…). Devuelve el idioma detectado y el texto traducido:
+
+```bash
+aws translate translate-text --region eu-west-1 --source-language-code auto --target-language-code DESTINO --text file:///tmp/ID/a_traducir.txt --query '[SourceLanguageCode,TranslatedText]' --output text
+```
+
+### Medir el enfado (Comprehend)
+
+El texto, en español, va en un fichero. Devuelve el sentimiento (`POSITIVE`,
+`NEUTRAL`, `NEGATIVE` o `MIXED`) y la puntuación negativa de 0 a 1:
+
+```bash
+aws comprehend detect-sentiment --region eu-west-1 --language-code es --text file:///tmp/ID/texto_es.txt --query '[Sentiment,SentimentScore.Negative]' --output text
+```
+
+### Transcribir una nota de voz (Transcribe)
+
+Lanza el trabajo, espera como máximo dos minutos y muestra el estado, el idioma
+detectado (`es-ES`, `fr-FR`…) y el texto. La transcripción queda además en
+`salida/ID/transcripcion.json`:
+
+```bash
+TRABAJO="ID-$(date +%s)" && aws transcribe start-transcription-job --region eu-west-1 --transcription-job-name "$TRABAJO" --identify-language --media MediaFileUri=s3://BUCKET/entrada/ID/audio.mp3 --output-bucket-name BUCKET --output-key salida/ID/transcripcion.json --query TranscriptionJob.TranscriptionJobStatus --output text && for i in $(seq 1 24); do ESTADO=$(aws transcribe get-transcription-job --region eu-west-1 --transcription-job-name "$TRABAJO" --query TranscriptionJob.TranscriptionJobStatus --output text); [ "$ESTADO" = COMPLETED ] && break; [ "$ESTADO" = FAILED ] && break; sleep 5; done; echo "ESTADO: $ESTADO"; aws transcribe get-transcription-job --region eu-west-1 --transcription-job-name "$TRABAJO" --query TranscriptionJob.LanguageCode --output text; aws s3 cp s3://BUCKET/salida/ID/transcripcion.json - --region eu-west-1 | python3 -c "import json,sys; print(json.load(sys.stdin)['results']['transcripts'][0]['transcript'])"
+```
+
+### Analizar una foto (Rekognition)
+
+Qué hay en la imagen:
+
+```bash
+aws rekognition detect-labels --region eu-west-1 --image '{"S3Object":{"Bucket":"BUCKET","Name":"entrada/ID/imagen-1.jpg"}}' --max-labels 10 --min-confidence 80 --query 'Labels[].Name' --output text
+```
+
+Qué texto se lee en la imagen (matrícula, modelo del coche):
+
+```bash
+aws rekognition detect-text --region eu-west-1 --image '{"S3Object":{"Bucket":"BUCKET","Name":"entrada/ID/imagen-1.jpg"}}' --query 'TextDetections[?Type==`LINE` && Confidence>`80`].DetectedText' --output text
+```
+
+### Generar una nota de voz (Polly)
+
+El texto va en un fichero, sin símbolos ni listas. Cambia `VOZ` según el idioma:
+`Lucia` (español), `Amy` (inglés), `Lea` (francés), `Vicki` (alemán), `Bianca`
+(italiano), `Ines` (portugués). Genera el MP3 y lo sube al bucket:
+
+```bash
+aws polly synthesize-speech --region eu-west-1 --engine neural --voice-id VOZ --output-format mp3 --text file:///tmp/ID/respuesta.txt /tmp/ID/respuesta.mp3 --query RequestCharacters --output text && aws s3 cp /tmp/ID/respuesta.mp3 s3://BUCKET/salida/ID/respuesta.mp3 --region eu-west-1
+```
+
+### Tres avisos al copiarlos a una skill
+
+- **Sin `$` delante.** El agente copia el comando literal: si el bloque empieza
+  por `$ aws …`, ejecutará eso y fallará.
+- **El texto, siempre en un fichero** (`--text file://…`). Si el agente mete el
+  texto del cliente directamente en el comando, se lía con las comillas y los
+  acentos.
+- **`jq` no está instalado** en el entorno del agente. Para leer un JSON, usa
+  `--query` de la propia CLI o `python3`.
+
+## 8. Cómo darle las skills al agente
 
 Las skills viven en un repositorio **público** de GitHub, una carpeta por skill:
 
