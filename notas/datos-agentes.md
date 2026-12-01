@@ -5,17 +5,17 @@ cómo se llama y qué formato tiene.
 
 ## Resumen
 
-| Dato | Valor |
-| --- | --- |
-| Cuenta de AWS | `820634527231` |
-| Región del agente (Bedrock AgentCore) | Europa (Estocolmo) `eu-north-1` |
-| Región de los buckets y de Translate, Transcribe, Polly, Comprehend y Rekognition | Europa (Irlanda) `eu-west-1` |
-| Nombre de tu agente | `agente_whatsapp_alumnoN` |
-| Modelo | Amazon Nova 2 Lite (perfil EU), temperatura 0 |
-| Rol de ejecución del agente | `agente-siniestros-harness` (ya existe: elígelo, no crees uno nuevo) |
-| Memoria del agente | **Desactivada** |
-| Tu bucket | `curso-ia-agente-alumnoN-820634527231` |
-| Base de datos de clientes (común) | `s3://curso-ia-agente-bbdd-820634527231/clientes.json` |
+| Dato                                                                              | Valor                                                                |
+|-----------------------------------------------------------------------------------|----------------------------------------------------------------------|
+| Cuenta de AWS                                                                     | `820634527231`                                                       |
+| Región del agente (Bedrock AgentCore)                                             | Europa (Estocolmo) `eu-north-1`                                      |
+| Región de los buckets y de Translate, Transcribe, Polly, Comprehend y Rekognition | Europa (Irlanda) `eu-west-1`                                         |
+| Nombre de tu agente                                                               | `agente_whatsapp_alumnoN`                                            |
+| Modelo                                                                            | Amazon Nova 2 Lite (perfil EU), temperatura 0                        |
+| Rol de ejecución del agente                                                       | `agente-siniestros-harness` (ya existe: elígelo, no crees uno nuevo) |
+| Memoria del agente                                                                | **Desactivada**                                                      |
+| Tu bucket                                                                         | `curso-ia-agente-alumnoN-820634527231`                               |
+| Base de datos de clientes (común)                                                 | `s3://curso-ia-agente-bbdd-820634527231/clientes.json`               |
 
 > **Desactiva la memoria del agente.** Viene activada por defecto y hace que el
 > agente arrastre recuerdos de una conversación a otra: le pides el caso `wa-01` y
@@ -32,20 +32,20 @@ cómo se llama y qué formato tiene.
 Cada uno tiene el suyo, ya creado y con los casos de prueba cargados. Están todos
 en Irlanda (`eu-west-1`).
 
-| Usuario | Quién | Bucket |
-| --- | --- | --- |
-| `alumno1` | Francisco Joaquín L. | `curso-ia-agente-alumno1-820634527231` |
-| `alumno2` | Álvaro L. | `curso-ia-agente-alumno2-820634527231` |
-| `alumno3` | Montserrat R. | `curso-ia-agente-alumno3-820634527231` |
-| `alumno4` | José Manuel S. | `curso-ia-agente-alumno4-820634527231` |
-| `alumno5` | Francisco Martín T. | `curso-ia-agente-alumno5-820634527231` |
-| `alumno6` | Andrés N. | `curso-ia-agente-alumno6-820634527231` |
-| `alumno7` | Elena S. | `curso-ia-agente-alumno7-820634527231` |
-| `alumno8` | Mario A. | `curso-ia-agente-alumno8-820634527231` |
-| `alumno9` | José Ignacio L. | `curso-ia-agente-alumno9-820634527231` |
-| `alumno10` | Víctor A. | `curso-ia-agente-alumno10-820634527231` |
-| `alumno11` | David D. | `curso-ia-agente-alumno11-820634527231` |
-| `alumno12` | Raul | `curso-ia-agente-alumno12-820634527231` |
+| Usuario    | Quién                | Bucket                                  |
+|------------|----------------------|-----------------------------------------|
+| `alumno1`  | Francisco Joaquín L. | `curso-ia-agente-alumno1-820634527231`  |
+| `alumno2`  | Álvaro L.            | `curso-ia-agente-alumno2-820634527231`  |
+| `alumno3`  | Montserrat R.        | `curso-ia-agente-alumno3-820634527231`  |
+| `alumno4`  | José Manuel S.       | `curso-ia-agente-alumno4-820634527231`  |
+| `alumno5`  | Francisco Martín T.  | `curso-ia-agente-alumno5-820634527231`  |
+| `alumno6`  | Andrés N.            | `curso-ia-agente-alumno6-820634527231`  |
+| `alumno7`  | Elena S.             | `curso-ia-agente-alumno7-820634527231`  |
+| `alumno8`  | Mario A.             | `curso-ia-agente-alumno8-820634527231`  |
+| `alumno9`  | José Ignacio L.      | `curso-ia-agente-alumno9-820634527231`  |
+| `alumno10` | Víctor A.            | `curso-ia-agente-alumno10-820634527231` |
+| `alumno11` | David D.             | `curso-ia-agente-alumno11-820634527231` |
+| `alumno12` | Raul                 | `curso-ia-agente-alumno12-820634527231` |
 
 ### Qué hay dentro
 
@@ -90,9 +90,9 @@ Lo genera la integración con WhatsApp. Está en todos los casos.
 {"fecha": "2026-12-01T09:14:00+01:00", "telefono": "+34612345678"}
 ```
 
-| Campo | Qué es | Formato |
-| --- | --- | --- |
-| `fecha` | Momento en que llegó el mensaje | ISO 8601 con zona horaria |
+| Campo      | Qué es                                 | Formato                                 |
+|------------|----------------------------------------|-----------------------------------------|
+| `fecha`    | Momento en que llegó el mensaje        | ISO 8601 con zona horaria               |
 | `telefono` | Número desde el que escribe el cliente | Con prefijo internacional, sin espacios |
 
 ### `mensaje.txt`
@@ -112,16 +112,16 @@ Las fotos que mandó el cliente, en JPEG.
 
 ## 3. Los casos de prueba
 
-| Caso | Teléfono | Qué llega | Idioma |
-| --- | --- | --- | --- |
-| `wa-01` | +34612345678 | Texto | Español |
-| `wa-02` | +34655443322 | Texto | Español |
-| `wa-03` | +34622334455 | Texto | Español |
-| `wa-04` | +447700900123 | Texto | Inglés |
-| `wa-05` | +34655010203 | Nota de voz | Español |
-| `wa-06` | +34699887766 | Nota de voz | Español |
-| `wa-07` | +34600111222 | Texto y una foto | Español |
-| `wa-08` | +33612345678 | Nota de voz | Francés |
+| Caso    | Teléfono      | Qué llega        | Idioma  |
+|---------|---------------|------------------|---------|
+| `wa-01` | +34612345678  | Texto            | Español |
+| `wa-02` | +34655443322  | Texto            | Español |
+| `wa-03` | +34622334455  | Texto            | Español |
+| `wa-04` | +447700900123 | Texto            | Inglés  |
+| `wa-05` | +34655010203  | Nota de voz      | Español |
+| `wa-06` | +34699887766  | Nota de voz      | Español |
+| `wa-07` | +34600111222  | Texto y una foto | Español |
+| `wa-08` | +33612345678  | Nota de voz      | Francés |
 
 ### Las notas de voz las fabricas tú
 
@@ -179,36 +179,36 @@ Una lista de clientes. Cada cliente tiene estos campos:
 }
 ```
 
-| Campo | Qué es | Valores |
-| --- | --- | --- |
-| `nombre` | Nombre completo del titular | Texto |
-| `matricula` | Matrícula del vehículo asegurado. Es única | Cuatro cifras, espacio y tres letras: `1234 ABC` |
-| `vehiculo` | Marca y modelo | Texto |
-| `telefono` | Teléfono registrado del cliente. Es único | Con prefijo internacional, sin espacios |
-| `poliza` | Tipo de póliza | `terceros`, `todo riesgo` o `todo riesgo con franquicia` |
-| `franquicia_euros` | Importe de la franquicia | Número. Vale `0` si la póliza no tiene franquicia |
+| Campo              | Qué es                                     | Valores                                                  |
+|--------------------|--------------------------------------------|----------------------------------------------------------|
+| `nombre`           | Nombre completo del titular                | Texto                                                    |
+| `matricula`        | Matrícula del vehículo asegurado. Es única | Cuatro cifras, espacio y tres letras: `1234 ABC`         |
+| `vehiculo`         | Marca y modelo                             | Texto                                                    |
+| `telefono`         | Teléfono registrado del cliente. Es único  | Con prefijo internacional, sin espacios                  |
+| `poliza`           | Tipo de póliza                             | `terceros`, `todo riesgo` o `todo riesgo con franquicia` |
+| `franquicia_euros` | Importe de la franquicia                   | Número. Vale `0` si la póliza no tiene franquicia        |
 
 ### Los clientes
 
-| Nombre | Matrícula | Vehículo | Teléfono | Póliza | Franquicia |
-| --- | --- | --- | --- | --- | --- |
-| Laura García Soler | 1234 ABC | Seat León | +34612345678 | todo riesgo con franquicia | 300 |
-| Andrés Molina Rey | 5678 DEF | Renault Clio | +34622334455 | terceros | 0 |
-| Marta Soler Pons | 9012 GHI | Toyota Corolla | +34655443322 | todo riesgo | 0 |
-| Javier Ortega Ruiz | 2468 BCD | Ford Focus | +34699887766 | todo riesgo con franquicia | 300 |
-| Nuria Campos Vega | 8642 RST | Kia Ceed | +34655010203 | todo riesgo con franquicia | 300 |
-| Emma Wilson | 7531 VWX | Hyundai i30 | +447700900123 | todo riesgo | 0 |
-| Claire Dubois | 1357 MNP | Peugeot 308 | +33612345678 | todo riesgo con franquicia | 150 |
-| Carmen Vidal Torres | 3456 JKL | Volkswagen Golf | +34644556677 | todo riesgo con franquicia | 300 |
-| Luis Herrero Gil | 4680 FGH | Citroën C4 | +34633221100 | terceros | 0 |
-| Sergio Navas Luna | 9753 KLM | Opel Corsa | +34677889900 | todo riesgo con franquicia | 500 |
-| Elena Prieto Sanz | 2046 NPR | Mazda CX-5 | +34611223344 | todo riesgo | 0 |
-| Pablo Rubio Marín | 6802 STV | Dacia Sandero | +34688776655 | terceros | 0 |
-| Isabel Cano Durán | 1593 WXY | BMW Serie 1 | +34622110099 | todo riesgo con franquicia | 600 |
-| Hans Müller | 8024 BCF | Skoda Octavia | +4915112345678 | todo riesgo con franquicia | 300 |
-| Giulia Rossi | 5179 DGH | Fiat 500 | +393331234567 | terceros | 0 |
-| Miguel Ángel Ferrer Roca | 3690 JKN | Tesla Model 3 | +34655998877 | todo riesgo | 0 |
-| Rosa Blanco Nieto | 7412 LMP | Nissan Qashqai | +34699001122 | todo riesgo con franquicia | 150 |
+| Nombre                   | Matrícula | Vehículo        | Teléfono       | Póliza                     | Franquicia |
+|--------------------------|-----------|-----------------|----------------|----------------------------|------------|
+| Laura García Soler       | 1234 ABC  | Seat León       | +34612345678   | todo riesgo con franquicia | 300        |
+| Andrés Molina Rey        | 5678 DEF  | Renault Clio    | +34622334455   | terceros                   | 0          |
+| Marta Soler Pons         | 9012 GHI  | Toyota Corolla  | +34655443322   | todo riesgo                | 0          |
+| Javier Ortega Ruiz       | 2468 BCD  | Ford Focus      | +34699887766   | todo riesgo con franquicia | 300        |
+| Nuria Campos Vega        | 8642 RST  | Kia Ceed        | +34655010203   | todo riesgo con franquicia | 300        |
+| Emma Wilson              | 7531 VWX  | Hyundai i30     | +447700900123  | todo riesgo                | 0          |
+| Claire Dubois            | 1357 MNP  | Peugeot 308     | +33612345678   | todo riesgo con franquicia | 150        |
+| Carmen Vidal Torres      | 3456 JKL  | Volkswagen Golf | +34644556677   | todo riesgo con franquicia | 300        |
+| Luis Herrero Gil         | 4680 FGH  | Citroën C4      | +34633221100   | terceros                   | 0          |
+| Sergio Navas Luna        | 9753 KLM  | Opel Corsa      | +34677889900   | todo riesgo con franquicia | 500        |
+| Elena Prieto Sanz        | 2046 NPR  | Mazda CX-5      | +34611223344   | todo riesgo                | 0          |
+| Pablo Rubio Marín        | 6802 STV  | Dacia Sandero   | +34688776655   | terceros                   | 0          |
+| Isabel Cano Durán        | 1593 WXY  | BMW Serie 1     | +34622110099   | todo riesgo con franquicia | 600        |
+| Hans Müller              | 8024 BCF  | Skoda Octavia   | +4915112345678 | todo riesgo con franquicia | 300        |
+| Giulia Rossi             | 5179 DGH  | Fiat 500        | +393331234567  | terceros                   | 0          |
+| Miguel Ángel Ferrer Roca | 3690 JKN  | Tesla Model 3   | +34655998877   | todo riesgo                | 0          |
+| Rosa Blanco Nieto        | 7412 LMP  | Nissan Qashqai  | +34699001122   | todo riesgo con franquicia | 150        |
 
 Para descargarla y verla:
 
@@ -222,25 +222,25 @@ aws s3 cp s3://curso-ia-agente-bbdd-820634527231/clientes.json - --region eu-wes
 
 De cada caso, juntando el texto, el audio, las imágenes y la base de datos:
 
-| Dato | De dónde sale |
-| --- | --- |
-| Nombre del cliente | Del mensaje, o de la base de datos |
-| Matrícula del vehículo | Del mensaje, de la foto o de la base de datos |
-| Descripción del suceso | Del mensaje |
-| Descripción de los daños | Del mensaje |
-| Fecha del suceso | Del mensaje. «Ayer» y «esta mañana» se resuelven con la `fecha` de `meta.json` |
-| Teléfono | De `meta.json` |
-| Idioma en el que nos contactan | Del mensaje |
-| Nivel de enfado | Del mensaje |
+| Dato                           | De dónde sale                                                                  |
+|--------------------------------|--------------------------------------------------------------------------------|
+| Nombre del cliente             | Del mensaje, o de la base de datos                                             |
+| Matrícula del vehículo         | Del mensaje, de la foto o de la base de datos                                  |
+| Descripción del suceso         | Del mensaje                                                                    |
+| Descripción de los daños       | Del mensaje                                                                    |
+| Fecha del suceso               | Del mensaje. «Ayer» y «esta mañana» se resuelven con la `fecha` de `meta.json` |
+| Teléfono                       | De `meta.json`                                                                 |
+| Idioma en el que nos contactan | Del mensaje                                                                    |
+| Nivel de enfado                | Del mensaje                                                                    |
 
 Y con ellos, decidir una de estas cuatro cosas:
 
-| Decisión | Cuándo |
-| --- | --- |
-| Aceptar e iniciar el parte | Los datos están completos y cuadran con la base de datos |
-| Pedir información adicional | Falta algún dato, o hay que confirmar la identidad del cliente |
-| Rechazar el trámite | Hay una discrepancia relevante: por ejemplo, reclama por un vehículo que no es suyo |
-| Escalar a una persona | El cliente está muy enfadado |
+| Decisión                    | Cuándo                                                                              |
+|-----------------------------|-------------------------------------------------------------------------------------|
+| Aceptar e iniciar el parte  | Los datos están completos y cuadran con la base de datos                            |
+| Pedir información adicional | Falta algún dato, o hay que confirmar la identidad del cliente                      |
+| Rechazar el trámite         | Hay una discrepancia relevante: por ejemplo, reclama por un vehículo que no es suyo |
+| Escalar a una persona       | El cliente está muy enfadado                                                        |
 
 La respuesta al cliente va **en su idioma** y **por el mismo canal**: texto si
 escribió texto, nota de voz si mandó una nota de voz.
@@ -254,16 +254,16 @@ El agente puede ejecutar comandos en su propia consola. Ahí tiene instalados
 
 Con el rol `agente-siniestros-harness` puede:
 
-| Servicio | Qué puede hacer |
-| --- | --- |
-| S3 | Leer y escribir en los buckets `curso-ia-agente-*` |
-| Translate | Traducir texto y detectar el idioma |
-| Transcribe | Lanzar y consultar trabajos de transcripción |
-| Polly | Generar voz |
-| Comprehend | Detectar sentimiento, idioma, entidades y frases clave |
-| Rekognition | Detectar etiquetas y texto en imágenes |
-| Textract | Leer texto, formularios y facturas |
-| Bedrock | Invocar modelos |
+| Servicio    | Qué puede hacer                                        |
+|-------------|--------------------------------------------------------|
+| S3          | Leer y escribir en los buckets `curso-ia-agente-*`     |
+| Translate   | Traducir texto y detectar el idioma                    |
+| Transcribe  | Lanzar y consultar trabajos de transcripción           |
+| Polly       | Generar voz                                            |
+| Comprehend  | Detectar sentimiento, idioma, entidades y frases clave |
+| Rekognition | Detectar etiquetas y texto en imágenes                 |
+| Textract    | Leer texto, formularios y facturas                     |
+| Bedrock     | Invocar modelos                                        |
 
 Todos los comandos de `aws` hacia los buckets y hacia estos servicios llevan
 `--region eu-west-1`, porque el agente trabaja por defecto en Estocolmo.
@@ -372,10 +372,10 @@ skills/medir-enfado/SKILL.md
 
 En el agente, cada skill se añade como skill de tipo **Git**:
 
-| Campo | Valor |
-| --- | --- |
-| URL | `https://github.com/<tu-usuario>/<tu-repositorio>` |
-| Ruta | `skills/<nombre-de-la-skill>` |
+| Campo | Valor                                              |
+|-------|----------------------------------------------------|
+| URL   | `https://github.com/<tu-usuario>/<tu-repositorio>` |
+| Ruta  | `skills/<nombre-de-la-skill>`                      |
 
 El agente descarga las skills al empezar cada conversación. Después de un
 `git push`, abre una conversación nueva para que coja los cambios.
