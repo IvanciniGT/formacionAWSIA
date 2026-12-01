@@ -8,10 +8,10 @@ cómo se llama y qué formato tiene.
 | Dato                                                                              | Valor                                                                                        |
 |-----------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
 | Cuenta de AWS                                                                     | `820634527231`                                                                               |
-| Región del agente (Bedrock AgentCore)                                             | Europa (Estocolmo) `eu-north-1`                                                              |
+| Región del agente (Bedrock AgentCore) | Europa (Irlanda) `eu-west-1`, la misma que todo lo demás. También funciona en Estocolmo |
 | Región de los buckets y de Translate, Transcribe, Polly, Comprehend y Rekognition | Europa (Irlanda) `eu-west-1`                                                                 |
 | Nombre de tu agente                                                               | `agente_whatsapp_alumnoN`                                                                    |
-| Modelo                                                                            | Amazon Nova 2 Lite (perfil EU), temperatura 0                                                |
+| Modelo | Amazon Nova 2 Lite (perfil EU), temperatura 0. **Hay que cambiarlo: el que viene por defecto no funciona** |
 | Rol de ejecución del agente                                                       | Uno **nuevo**, creado por la consola al crear tu agente. Hay que darle permisos (apartado 9) |
 | Memoria del agente                                                                | **Desactivada**                                                                              |
 | Tu bucket                                                                         | `curso-ia-agente-alumnoN-820634527231`                                                       |
@@ -20,6 +20,11 @@ cómo se llama y qué formato tiene.
 > **Desactiva la memoria del agente.** Viene activada por defecto y hace que el
 > agente arrastre recuerdos de una conversación a otra: le pides el caso `wa-01` y
 > atiende el de la conversación anterior.
+
+> **Cambia el modelo al crear el agente.** El formulario propone Claude Opus 5. Con
+> ese modelo el agente no arranca: falla con `AccessDeniedException ... AWS
+> Marketplace actions`, porque la cuenta no tiene esa suscripción. Elige **Nova 2
+> Lite → EU Amazon Nova 2 Lite**.
 
 > **No reutilices nada de otros agentes.** Agente nuevo y rol nuevo. El rol que crea
 > la consola solo sabe invocar modelos: sin los permisos del apartado 9, tu agente
@@ -266,7 +271,7 @@ Con los permisos del apartado 9, su rol puede:
 | Bedrock     | Invocar modelos                                            |
 
 Todos los comandos de `aws` hacia los buckets y hacia estos servicios llevan
-`--region eu-west-1`, porque el agente trabaja por defecto en Estocolmo.
+`--region eu-west-1`: así funcionan igual esté el agente en Irlanda o en Estocolmo.
 
 ## 7. Los comandos que necesita el agente
 
@@ -429,7 +434,7 @@ El bloque de comandos del apartado 3, una sola vez, desde CloudShell.
 
 ### Paso 3. Crear el agente
 
-Consola de AWS, región **Estocolmo** → Bedrock → AgentCore → crear agente *harness*.
+Consola de AWS, región **Irlanda** → Bedrock → AgentCore → crear agente *harness*.
 
 | Campo                | Valor                                                                                                            |
 |----------------------|------------------------------------------------------------------------------------------------------------------|
@@ -451,7 +456,9 @@ Para atender un caso usa siempre la skill `coordinar-trabajo` y sigue sus pasos.
 Si te piden otra cosa, di que no es tu función.
 ```
 
-Espera a que el agente esté en estado **READY**.
+Espera a que el agente esté en estado **READY**. Cada vez que cambies algo del
+agente (modelo, skills, petición del sistema) vuelve a pasar por **UPDATING** y
+puede tardar entre tres y cinco minutos: no lo pruebes hasta que vuelva a READY.
 
 ### Paso 4. Dar permisos al rol del agente
 

@@ -26,8 +26,12 @@ ROL = "agente-whatsapp-prueba"
 RAIZ = c.LAB.parent.parent
 W = c.LAB / "whatsapp"
 IRLANDA = c.REGION_SERVICIOS_IA
-SKILLS = ["atender-caso", "extraer-datos", "contrastar-cliente", "traducir", "medir-enfado",
-          "transcribir-audio", "analizar-imagen", "redactar-respuesta", "responder-con-voz"]
+# Las siete skills definidas en notas/dia5.md: casos de texto, sin base de datos, audio ni fotos.
+SKILLS = ["coordinar-trabajo", "obtener-datos-caso", "traducir", "medir-enfado",
+          "extraer-datos-de-un-texto", "componer-mensaje-de-respuesta", "guardar-datos-caso"]
+CASOS = ["wa-01", "wa-02", "wa-03", "wa-04"]
+# Sin base de datos de clientes nadie puede saber que en wa-03 el coche no es suyo.
+SIN_BBDD = {"wa-03": "ACEPTAR"}
 BBDD = "curso-ia-agente-bbdd-{cuenta}"
 
 
@@ -164,7 +168,9 @@ def probar(s, cuenta, casos):
     ac = s.client("bedrock-agentcore-control")
     arn = next(h["arn"] for h in ac.list_harnesses(maxResults=100)["harnesses"] if h["harnessName"] == NOMBRE)
     soluciones = {x["mensaje"]: x for x in json.loads((W / "soluciones.json").read_text(encoding="utf-8"))}
-    casos = casos or sorted(soluciones)
+    casos = casos or CASOS
+    for caso, decision in SIN_BBDD.items():
+        soluciones[caso] = dict(soluciones[caso], decision=decision)
     for caso in casos:
         for clave in ("informe.json", "respuesta.txt", "respuesta.mp3", "transcripcion.json"):
             s3.delete_object(Bucket=bucket, Key=f"salida/{caso}/{clave}")
@@ -210,7 +216,6 @@ def borrar(s, cuenta):
     bucket = c.bucket_whatsapp(cuenta, "prueba")
     ac, iam = s.client("bedrock-agentcore-control"), s.client("iam")
     estado = c.LAB / "infra" / ".prueba_de_cero.json"
-    inicio = json.loads(estado.read_text())["inicio"] if estado.exists() else None
 
     def intento(que, accion):
         try:
@@ -225,11 +230,19 @@ def borrar(s, cuenta):
         b = s.resource("s3", region_name=IRLANDA).Bucket(bucket); b.objects.all().delete(); b.delete()
     intento(f"bucket {bucket}", vaciar)
     tr = s.client("transcribe", region_name=IRLANDA)
-    for pagina in tr.get_paginator("list_transcription_jobs").paginate(JobNameContains="wa-0"):
+    token = {}
+    while True:
+        pagina = tr.list_transcription_jobs(JobNameContains="wa-0", MaxResults=100, **token)
         for j in pagina["TranscriptionJobSummaries"]:
-            # Solo los trabajos lanzados durante esta prueba: los de otras prácticas no se tocan.
-            if re.fullmatch(r"wa-0\d-\d+", j["TranscriptionJobName"]) and inicio and j["CreationTime"].timestamp() >= inicio:
-                intento(f"trabajo de transcripción {j['TranscriptionJobName']}", lambda j=j: tr.delete_transcription_job(TranscriptionJobName=j["TranscriptionJobName"]))
+            # Solo los trabajos cuyo audio estaba en el bucket de la prueba: los de los
+            # alumnos y los de otras prácticas usan otros buckets y no se tocan.
+            trabajo = tr.get_transcription_job(TranscriptionJobName=j["TranscriptionJobName"])["TranscriptionJob"]
+            if f"s3://{bucket}/" in trabajo.get("Media", {}).get("MediaFileUri", ""):
+                intento(f"trabajo de transcripción {j['TranscriptionJobName']}",
+                        lambda j=j: tr.delete_transcription_job(TranscriptionJobName=j["TranscriptionJobName"]))
+        if "NextToken" not in pagina:
+            break
+        token = {"NextToken": pagina["NextToken"]}
     logs = s.client("logs")
     for g in logs.describe_log_groups(logGroupNamePrefix=f"/aws/bedrock-agentcore/runtimes/harness_{NOMBRE}").get("logGroups", []):
         intento(f"registros {g['logGroupName']}", lambda g=g: logs.delete_log_group(logGroupName=g["logGroupName"]))
