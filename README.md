@@ -19,6 +19,7 @@ jornada y la guía de prácticas.
 | Duración       | 30 horas, en varias jornadas                                       |
 | Notas de clase | [notas/](notas/), un fichero por día                               |
 | Prácticas      | [labs/guia-practica-ia-aws.md](labs/guia-practica-ia-aws.md)       |
+| Agente         | [labs/agente/](labs/agente/README.md): un agente que tramita siniestros |
 
 ---
 

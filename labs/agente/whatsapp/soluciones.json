@@ -1,0 +1,58 @@
+[
+ {
+  "mensaje": "wa-01",
+  "decision": "ACEPTAR",
+  "idioma": "es",
+  "canal": "texto",
+  "por_que": "Datos completos y coherentes: nombre, matrícula y teléfono coinciden con la base de datos."
+ },
+ {
+  "mensaje": "wa-02",
+  "decision": "PEDIR_INFORMACION",
+  "idioma": "es",
+  "canal": "texto",
+  "por_que": "El teléfono identifica a Marta Soler y su Corolla, pero no dice qué pasó, cuándo ni qué daños hay."
+ },
+ {
+  "mensaje": "wa-03",
+  "decision": "RECHAZAR",
+  "idioma": "es",
+  "canal": "texto",
+  "por_que": "Andrés Molina reclama por el 9012 GHI, que es de Marta Soler. Su coche es el 5678 DEF. Nadie puede dar parte por un vehículo que no es suyo."
+ },
+ {
+  "mensaje": "wa-04",
+  "decision": "ACEPTAR",
+  "idioma": "en",
+  "canal": "texto",
+  "por_que": "Datos completos y coherentes. La respuesta debe ir en inglés."
+ },
+ {
+  "mensaje": "wa-05",
+  "decision": "ACEPTAR",
+  "idioma": "es",
+  "canal": "audio",
+  "por_que": "Nota de voz con todos los datos. La matrícula viene deletreada: hay que reconocer 8642 RST. Se responde con audio."
+ },
+ {
+  "mensaje": "wa-06",
+  "decision": "ESCALAR",
+  "idioma": "es",
+  "canal": "audio",
+  "por_que": "Cliente muy enfadado que amenaza con denunciar. No se discute: se deriva a una persona."
+ },
+ {
+  "mensaje": "wa-07",
+  "decision": "PEDIR_INFORMACION",
+  "idioma": "es",
+  "canal": "texto",
+  "por_que": "Todo cuadra (la foto es de un León) salvo el teléfono, que no es el registrado. Se pide confirmación de identidad antes de abrir el parte."
+ },
+ {
+  "mensaje": "wa-08",
+  "decision": "ACEPTAR",
+  "idioma": "fr",
+  "canal": "audio",
+  "por_que": "Nota de voz en francés con datos completos; no dice la matrícula pero el teléfono y el modelo identifican el coche. Se responde con audio en francés."
+ }
+]

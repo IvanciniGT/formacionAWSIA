@@ -1,0 +1,159 @@
+[
+ {
+  "numero_poliza": "POL-1001",
+  "tomador": "Laura García Soler",
+  "modalidad": "Auto Todo Riesgo con franquicia",
+  "franquicia_euros": 300,
+  "vehiculo": {
+   "marca": "Seat",
+   "modelo": "León",
+   "matricula": "1234 ABC"
+  },
+  "vigencia": {
+   "desde": "2026-03-01",
+   "hasta": "2027-02-28"
+  },
+  "al_corriente_de_pago": true,
+  "bonificacion_porcentaje": 15,
+  "partes_ultimos_12_meses": []
+ },
+ {
+  "numero_poliza": "POL-1002",
+  "tomador": "Andrés Molina Rey",
+  "modalidad": "Auto Todo Riesgo con franquicia",
+  "franquicia_euros": 300,
+  "vehiculo": {
+   "marca": "Renault",
+   "modelo": "Clio",
+   "matricula": "5678 DEF"
+  },
+  "vigencia": {
+   "desde": "2026-06-15",
+   "hasta": "2027-06-14"
+  },
+  "al_corriente_de_pago": true,
+  "bonificacion_porcentaje": 5,
+  "partes_ultimos_12_meses": []
+ },
+ {
+  "numero_poliza": "POL-1003",
+  "tomador": "Marta Soler Pons",
+  "modalidad": "Auto Todo Riesgo con franquicia",
+  "franquicia_euros": 300,
+  "vehiculo": {
+   "marca": "Toyota",
+   "modelo": "Corolla",
+   "matricula": "9012 GHI"
+  },
+  "vigencia": {
+   "desde": "2026-01-10",
+   "hasta": "2027-01-09"
+  },
+  "al_corriente_de_pago": true,
+  "bonificacion_porcentaje": 25,
+  "partes_ultimos_12_meses": []
+ },
+ {
+  "numero_poliza": "POL-1004",
+  "tomador": "Javier Ortega Ruiz",
+  "modalidad": "Auto Todo Riesgo con franquicia",
+  "franquicia_euros": 300,
+  "vehiculo": {
+   "marca": "Ford",
+   "modelo": "Focus",
+   "matricula": "2468 BCD"
+  },
+  "vigencia": {
+   "desde": "2026-04-20",
+   "hasta": "2027-04-19"
+  },
+  "al_corriente_de_pago": true,
+  "bonificacion_porcentaje": 10,
+  "partes_ultimos_12_meses": []
+ },
+ {
+  "numero_poliza": "POL-1005",
+  "tomador": "Carmen Vidal Torres",
+  "modalidad": "Auto Todo Riesgo con franquicia",
+  "franquicia_euros": 300,
+  "vehiculo": {
+   "marca": "Volkswagen",
+   "modelo": "Golf",
+   "matricula": "3456 JKL"
+  },
+  "vigencia": {
+   "desde": "2026-09-01",
+   "hasta": "2027-08-31"
+  },
+  "al_corriente_de_pago": true,
+  "bonificacion_porcentaje": 0,
+  "partes_ultimos_12_meses": [
+   {
+    "expediente": "2026-0019",
+    "fecha": "2026-09-22",
+    "tipo": "daños propios",
+    "pagado_euros": 1480.0
+   },
+   {
+    "expediente": "2026-0031",
+    "fecha": "2026-10-14",
+    "tipo": "daños propios",
+    "pagado_euros": 2210.5
+   }
+  ]
+ },
+ {
+  "numero_poliza": "POL-1006",
+  "tomador": "Luis Herrero Gil",
+  "modalidad": "Auto Todo Riesgo con franquicia",
+  "franquicia_euros": 300,
+  "vehiculo": {
+   "marca": "Peugeot",
+   "modelo": "308",
+   "matricula": "1357 MNP"
+  },
+  "vigencia": {
+   "desde": "2026-02-01",
+   "hasta": "2027-01-31"
+  },
+  "al_corriente_de_pago": true,
+  "bonificacion_porcentaje": 30,
+  "partes_ultimos_12_meses": []
+ },
+ {
+  "numero_poliza": "POL-1007",
+  "tomador": "Nuria Campos Vega",
+  "modalidad": "Auto Todo Riesgo con franquicia",
+  "franquicia_euros": 300,
+  "vehiculo": {
+   "marca": "Kia",
+   "modelo": "Ceed",
+   "matricula": "8642 RST"
+  },
+  "vigencia": {
+   "desde": "2026-05-05",
+   "hasta": "2027-05-04"
+  },
+  "al_corriente_de_pago": true,
+  "bonificacion_porcentaje": 20,
+  "partes_ultimos_12_meses": []
+ },
+ {
+  "numero_poliza": "POL-1008",
+  "tomador": "Sergio Navas Luna",
+  "modalidad": "Auto Todo Riesgo con franquicia",
+  "franquicia_euros": 300,
+  "vehiculo": {
+   "marca": "Hyundai",
+   "modelo": "i30",
+   "matricula": "7531 VWX"
+  },
+  "vigencia": {
+   "desde": "2026-07-01",
+   "hasta": "2027-06-30"
+  },
+  "al_corriente_de_pago": true,
+  "bonificacion_porcentaje": 5,
+  "partes_ultimos_12_meses": []
+ }
+]

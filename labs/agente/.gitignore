@@ -1,0 +1,4 @@
+# Entorno virtual de los scripts de infra/ y estado del despliegue (ARN de esta cuenta).
+.venv/
+infra/despliegue.json
+__pycache__/

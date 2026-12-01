@@ -1,0 +1,584 @@
+{
+ "ExpenseDocuments": [
+  {
+   "SummaryFields": [
+    {
+     "Type": {
+      "Text": "ADDRESS",
+      "Confidence": 99.98747253417969
+     },
+     "ValueDetection": {
+      "Text": "Autoservicio Malvarrosa, S.L.\nCIF: B46000044\nC/ de la Reina 58, 46011 Valencia",
+      "Confidence": 99.73656463623047
+     }
+    },
+    {
+     "Type": {
+      "Text": "STREET",
+      "Confidence": 99.98747253417969
+     },
+     "ValueDetection": {
+      "Text": "C/ de la Reina 58,",
+      "Confidence": 99.48470306396484
+     }
+    },
+    {
+     "Type": {
+      "Text": "CITY",
+      "Confidence": 99.98747253417969
+     },
+     "ValueDetection": {
+      "Text": "Valencia",
+      "Confidence": 99.87713623046875
+     }
+    },
+    {
+     "Type": {
+      "Text": "ZIP_CODE",
+      "Confidence": 99.98747253417969
+     },
+     "ValueDetection": {
+      "Text": "46011",
+      "Confidence": 99.86182403564453
+     }
+    },
+    {
+     "Type": {
+      "Text": "NAME",
+      "Confidence": 99.95256805419922
+     },
+     "ValueDetection": {
+      "Text": "Autoservicio Malvarrosa, S.L.",
+      "Confidence": 99.93905639648438
+     }
+    },
+    {
+     "Type": {
+      "Text": "ADDRESS_BLOCK",
+      "Confidence": 99.95256805419922
+     },
+     "ValueDetection": {
+      "Text": "C/ de la Reina 58, 46011 Valencia",
+      "Confidence": 99.58936309814453
+     }
+    },
+    {
+     "Type": {
+      "Text": "NAME",
+      "Confidence": 99.99742126464844
+     },
+     "LabelDetection": {
+      "Text": "Cliente:",
+      "Confidence": 99.92224884033203
+     },
+     "ValueDetection": {
+      "Text": "Marta Soler Pons",
+      "Confidence": 99.9379653930664
+     }
+    },
+    {
+     "Type": {
+      "Text": "INVOICE_RECEIPT_DATE",
+      "Confidence": 99.52701568603516
+     },
+     "LabelDetection": {
+      "Text": "Fecha de factura:",
+      "Confidence": 99.43470001220703
+     },
+     "ValueDetection": {
+      "Text": "24/11/2026",
+      "Confidence": 98.90355682373047
+     }
+    },
+    {
+     "Type": {
+      "Text": "INVOICE_RECEIPT_ID",
+      "Confidence": 96.31027221679688
+     },
+     "LabelDetection": {
+      "Text": "Número de factura:",
+      "Confidence": 96.2483901977539
+     },
+     "ValueDetection": {
+      "Text": "2026-3310",
+      "Confidence": 96.08601379394531
+     }
+    },
+    {
+     "Type": {
+      "Text": "RECEIVER_NAME",
+      "Confidence": 99.99742126464844
+     },
+     "LabelDetection": {
+      "Text": "Cliente:",
+      "Confidence": 99.92224884033203
+     },
+     "ValueDetection": {
+      "Text": "Marta Soler Pons",
+      "Confidence": 99.9379653930664
+     }
+    },
+    {
+     "Type": {
+      "Text": "SUBTOTAL",
+      "Confidence": 99.97888946533203
+     },
+     "LabelDetection": {
+      "Text": "Base imponible",
+      "Confidence": 99.91201782226562
+     },
+     "ValueDetection": {
+      "Text": "1.300,00 €",
+      "Confidence": 99.39236450195312
+     }
+    },
+    {
+     "Type": {
+      "Text": "TAX",
+      "Confidence": 99.97319030761719
+     },
+     "LabelDetection": {
+      "Text": "IVA 21 %",
+      "Confidence": 98.56973266601562
+     },
+     "ValueDetection": {
+      "Text": "273,00 €",
+      "Confidence": 99.70658111572266
+     }
+    },
+    {
+     "Type": {
+      "Text": "TOTAL",
+      "Confidence": 99.99996948242188
+     },
+     "LabelDetection": {
+      "Text": "TOTAL",
+      "Confidence": 99.98041534423828
+     },
+     "ValueDetection": {
+      "Text": "1.573,00 €",
+      "Confidence": 99.8846206665039
+     }
+    },
+    {
+     "Type": {
+      "Text": "VENDOR_ADDRESS",
+      "Confidence": 99.98747253417969
+     },
+     "ValueDetection": {
+      "Text": "Autoservicio Malvarrosa, S.L.\nCIF: B46000044\nC/ de la Reina 58, 46011 Valencia",
+      "Confidence": 99.73656463623047
+     }
+    },
+    {
+     "Type": {
+      "Text": "VENDOR_NAME",
+      "Confidence": 99.95256805419922
+     },
+     "ValueDetection": {
+      "Text": "Autoservicio Malvarrosa, S.L.",
+      "Confidence": 99.93905639648438
+     }
+    },
+    {
+     "Type": {
+      "Text": "OTHER",
+      "Confidence": 99.99915313720703
+     },
+     "LabelDetection": {
+      "Text": "CIF:",
+      "Confidence": 99.88479614257812
+     },
+     "ValueDetection": {
+      "Text": "B46000044",
+      "Confidence": 99.92789459228516
+     }
+    },
+    {
+     "Type": {
+      "Text": "OTHER",
+      "Confidence": 99.99254608154297
+     },
+     "LabelDetection": {
+      "Text": "Vehículo:",
+      "Confidence": 99.89228057861328
+     },
+     "ValueDetection": {
+      "Text": "Toyota Corolla",
+      "Confidence": 99.9264144897461
+     }
+    },
+    {
+     "Type": {
+      "Text": "OTHER",
+      "Confidence": 99.98824310302734
+     },
+     "LabelDetection": {
+      "Text": "Matrícula:",
+      "Confidence": 99.96334075927734
+     },
+     "ValueDetection": {
+      "Text": "9012 GHI",
+      "Confidence": 99.82543182373047
+     }
+    }
+   ],
+   "LineItemGroups": [
+    {
+     "LineItems": [
+      {
+       "LineItemExpenseFields": [
+        {
+         "Type": {
+          "Text": "ITEM",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Concepto",
+          "Confidence": 79.97187042236328
+         },
+         "ValueDetection": {
+          "Text": "Paragolpes delantero",
+          "Confidence": 99.86934661865234
+         }
+        },
+        {
+         "Type": {
+          "Text": "QUANTITY",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Cantidad",
+          "Confidence": 79.9810791015625
+         },
+         "ValueDetection": {
+          "Text": "1",
+          "Confidence": 98.58100891113281
+         }
+        },
+        {
+         "Type": {
+          "Text": "UNIT_PRICE",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Precio",
+          "Confidence": 79.97991180419922
+         },
+         "ValueDetection": {
+          "Text": "480,00 €",
+          "Confidence": 99.99604034423828
+         }
+        },
+        {
+         "Type": {
+          "Text": "PRICE",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Importe",
+          "Confidence": 79.97883605957031
+         },
+         "ValueDetection": {
+          "Text": "480,00 €",
+          "Confidence": 99.99703216552734
+         }
+        },
+        {
+         "Type": {
+          "Text": "EXPENSE_ROW",
+          "Confidence": 70.0
+         },
+         "ValueDetection": {
+          "Text": "Paragolpes delantero 1 480,00 € 480,00 €",
+          "Confidence": 99.66099548339844
+         }
+        }
+       ]
+      },
+      {
+       "LineItemExpenseFields": [
+        {
+         "Type": {
+          "Text": "ITEM",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Concepto",
+          "Confidence": 79.97187042236328
+         },
+         "ValueDetection": {
+          "Text": "Faro delantero derecho",
+          "Confidence": 99.92927551269531
+         }
+        },
+        {
+         "Type": {
+          "Text": "QUANTITY",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Cantidad",
+          "Confidence": 79.9810791015625
+         },
+         "ValueDetection": {
+          "Text": "1",
+          "Confidence": 98.30530548095703
+         }
+        },
+        {
+         "Type": {
+          "Text": "UNIT_PRICE",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Precio",
+          "Confidence": 79.97991180419922
+         },
+         "ValueDetection": {
+          "Text": "310,00 €",
+          "Confidence": 99.98753356933594
+         }
+        },
+        {
+         "Type": {
+          "Text": "PRICE",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Importe",
+          "Confidence": 79.97883605957031
+         },
+         "ValueDetection": {
+          "Text": "310,00 €",
+          "Confidence": 99.99296569824219
+         }
+        },
+        {
+         "Type": {
+          "Text": "EXPENSE_ROW",
+          "Confidence": 70.0
+         },
+         "ValueDetection": {
+          "Text": "Faro delantero derecho 1 310,00 € 310,00 €",
+          "Confidence": 99.67698669433594
+         }
+        }
+       ]
+      },
+      {
+       "LineItemExpenseFields": [
+        {
+         "Type": {
+          "Text": "ITEM",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Concepto",
+          "Confidence": 79.97187042236328
+         },
+         "ValueDetection": {
+          "Text": "Mano de obra de chapa (horas)",
+          "Confidence": 99.9019775390625
+         }
+        },
+        {
+         "Type": {
+          "Text": "QUANTITY",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Cantidad",
+          "Confidence": 79.9810791015625
+         },
+         "ValueDetection": {
+          "Text": "4",
+          "Confidence": 99.80158996582031
+         }
+        },
+        {
+         "Type": {
+          "Text": "UNIT_PRICE",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Precio",
+          "Confidence": 79.97991180419922
+         },
+         "ValueDetection": {
+          "Text": "52,50€",
+          "Confidence": 99.98860168457031
+         }
+        },
+        {
+         "Type": {
+          "Text": "PRICE",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Importe",
+          "Confidence": 79.97883605957031
+         },
+         "ValueDetection": {
+          "Text": "210,00 €",
+          "Confidence": 99.9817886352539
+         }
+        },
+        {
+         "Type": {
+          "Text": "EXPENSE_ROW",
+          "Confidence": 70.0
+         },
+         "ValueDetection": {
+          "Text": "Mano de obra de chapa (horas) 4 52,50€ 210,00 €",
+          "Confidence": 99.90925598144531
+         }
+        }
+       ]
+      },
+      {
+       "LineItemExpenseFields": [
+        {
+         "Type": {
+          "Text": "ITEM",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Concepto",
+          "Confidence": 79.97187042236328
+         },
+         "ValueDetection": {
+          "Text": "Cambio de aceite y filtro",
+          "Confidence": 99.61444091796875
+         }
+        },
+        {
+         "Type": {
+          "Text": "QUANTITY",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Cantidad",
+          "Confidence": 79.9810791015625
+         },
+         "ValueDetection": {
+          "Text": "1",
+          "Confidence": 98.99857330322266
+         }
+        },
+        {
+         "Type": {
+          "Text": "UNIT_PRICE",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Precio",
+          "Confidence": 79.97991180419922
+         },
+         "ValueDetection": {
+          "Text": "120,00 €",
+          "Confidence": 99.9491958618164
+         }
+        },
+        {
+         "Type": {
+          "Text": "PRICE",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Importe",
+          "Confidence": 79.97883605957031
+         },
+         "ValueDetection": {
+          "Text": "120,00 €",
+          "Confidence": 99.96305847167969
+         }
+        },
+        {
+         "Type": {
+          "Text": "EXPENSE_ROW",
+          "Confidence": 70.0
+         },
+         "ValueDetection": {
+          "Text": "Cambio de aceite y filtro 1 120,00 € 120,00 €",
+          "Confidence": 99.62249755859375
+         }
+        }
+       ]
+      },
+      {
+       "LineItemExpenseFields": [
+        {
+         "Type": {
+          "Text": "ITEM",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Concepto",
+          "Confidence": 79.97187042236328
+         },
+         "ValueDetection": {
+          "Text": "Pastillas de freno delanteras",
+          "Confidence": 99.95753479003906
+         }
+        },
+        {
+         "Type": {
+          "Text": "QUANTITY",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Cantidad",
+          "Confidence": 79.9810791015625
+         },
+         "ValueDetection": {
+          "Text": "1",
+          "Confidence": 98.76335906982422
+         }
+        },
+        {
+         "Type": {
+          "Text": "UNIT_PRICE",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Precio",
+          "Confidence": 79.97991180419922
+         },
+         "ValueDetection": {
+          "Text": "180,00 €",
+          "Confidence": 99.78759002685547
+         }
+        },
+        {
+         "Type": {
+          "Text": "PRICE",
+          "Confidence": 70.0
+         },
+         "LabelDetection": {
+          "Text": "Importe",
+          "Confidence": 79.97883605957031
+         },
+         "ValueDetection": {
+          "Text": "180,00 €",
+          "Confidence": 99.98673248291016
+         }
+        },
+        {
+         "Type": {
+          "Text": "EXPENSE_ROW",
+          "Confidence": 70.0
+         },
+         "ValueDetection": {
+          "Text": "Pastillas de freno delanteras 1 180,00 € 180,00 €",
+          "Confidence": 99.76598358154297
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

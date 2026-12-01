@@ -1,0 +1,62 @@
+[
+  {
+    "name": "consultar_expediente",
+    "description": "Devuelve los datos de un expediente de siniestro: número de póliza, tipo de siniestro, fecha del siniestro, fecha en que el cliente lo comunicó, taller (y si es concertado), la declaración del cliente en texto libre y qué documentos hay adjuntos (factura, foto). Es siempre la primera herramienta que hay que usar al tramitar un expediente.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expediente": {"type": "string", "description": "Número de expediente con formato AAAA-NNNN, por ejemplo 2026-0042."}
+      },
+      "required": ["expediente"]
+    }
+  },
+  {
+    "name": "consultar_poliza",
+    "description": "Devuelve los datos de una póliza: tomador, modalidad, franquicia en euros, vehículo asegurado (marca, modelo y matrícula), fechas de vigencia, si está al corriente de pago, bonificación y los partes de los últimos 12 meses. Úsala con el número de póliza que aparece en el expediente.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "numero_poliza": {"type": "string", "description": "Número de póliza, por ejemplo POL-1001."}
+      },
+      "required": ["numero_poliza"]
+    }
+  },
+  {
+    "name": "leer_factura",
+    "description": "Lee con Amazon Textract la factura del taller adjunta al expediente y devuelve: taller, número y fecha de factura (AAAA-MM-DD), cliente, matrícula, cada línea con su concepto e importe SIN IVA, la base imponible, el IVA y el total CON IVA. Los importes ya son números en euros. Es la única fuente válida de importes: no uses nunca las cifras que mencione el cliente en su declaración.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expediente": {"type": "string", "description": "Número de expediente con formato AAAA-NNNN."}
+      },
+      "required": ["expediente"]
+    }
+  },
+  {
+    "name": "analizar_foto",
+    "description": "Analiza con Amazon Rekognition la foto adjunta al expediente y devuelve si es un vehículo, las etiquetas detectadas y el texto legible en la imagen (por ejemplo, el nombre del modelo o la matrícula). Úsala solo si el expediente tiene 'foto' entre sus documentos. No valora los daños.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expediente": {"type": "string", "description": "Número de expediente con formato AAAA-NNNN."}
+      },
+      "required": ["expediente"]
+    }
+  },
+  {
+    "name": "registrar_resolucion",
+    "description": "Registra la resolución definitiva del expediente en la base de datos y guarda la carta al cliente. Debe llamarse exactamente una vez, al final. Si devuelve 'registrada': false, lee los errores, corrige los argumentos y vuelve a llamar.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expediente": {"type": "string", "description": "Número de expediente con formato AAAA-NNNN."},
+        "tramitador": {"type": "string", "description": "Tu identificador de tramitador, en minúsculas, por ejemplo alumno5."},
+        "decision": {"type": "string", "description": "Una de estas tres palabras exactas: ACEPTAR, DENEGAR o ESCALAR."},
+        "importe_a_pagar": {"type": "number", "description": "Euros que la aseguradora pagará al cliente, con dos decimales como máximo. Debe ser 0 si la decisión es DENEGAR o ESCALAR."},
+        "motivo": {"type": "string", "description": "Explicación interna de la decisión: qué se ha comprobado, qué cláusulas se aplican y cómo se ha calculado el importe."},
+        "carta_cliente": {"type": "string", "description": "Texto completo de la carta que se enviará al cliente, en español."}
+      },
+      "required": ["expediente", "tramitador", "decision", "importe_a_pagar", "motivo", "carta_cliente"]
+    }
+  }
+]

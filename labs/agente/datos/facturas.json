@@ -1,0 +1,252 @@
+[
+ {
+  "expediente": "2026-0042",
+  "numero": "F-2026/1187",
+  "fecha": "20/11/2026",
+  "taller": {
+   "nombre": "Talleres Turia, S.L.",
+   "cif": "B46000042",
+   "direccion": "Av. del Puerto 114, 46023 Valencia"
+  },
+  "cliente": "Laura García Soler",
+  "vehiculo": "Seat León",
+  "matricula": "1234 ABC",
+  "lineas": [
+   {
+    "concepto": "Paragolpes trasero",
+    "cantidad": 1,
+    "precio": 540.0
+   },
+   {
+    "concepto": "Pintura de paragolpes y aleta trasera",
+    "cantidad": 1,
+    "precio": 264.79
+   },
+   {
+    "concepto": "Mano de obra de chapa (horas)",
+    "cantidad": 4,
+    "precio": 55.0
+   }
+  ]
+ },
+ {
+  "expediente": "2026-0043",
+  "numero": "A-00562",
+  "fecha": "18/11/2026",
+  "taller": {
+   "nombre": "Chapa y Pintura Benimaclet",
+   "cif": "B46000043",
+   "direccion": "C/ Emilio Baró 27, 46020 Valencia"
+  },
+  "cliente": "Andrés Molina Rey",
+  "vehiculo": "Renault Clio",
+  "matricula": "5678 DEF",
+  "lineas": [
+   {
+    "concepto": "Pulido y repintado de puerta delantera izquierda",
+    "cantidad": 1,
+    "precio": 147.48
+   },
+   {
+    "concepto": "Mano de obra de pintura (horas)",
+    "cantidad": 1,
+    "precio": 55.0
+   }
+  ]
+ },
+ {
+  "expediente": "2026-0044",
+  "numero": "2026-3310",
+  "fecha": "24/11/2026",
+  "taller": {
+   "nombre": "Autoservicio Malvarrosa, S.L.",
+   "cif": "B46000044",
+   "direccion": "C/ de la Reina 58, 46011 Valencia"
+  },
+  "cliente": "Marta Soler Pons",
+  "vehiculo": "Toyota Corolla",
+  "matricula": "9012 GHI",
+  "lineas": [
+   {
+    "concepto": "Paragolpes delantero",
+    "cantidad": 1,
+    "precio": 480.0
+   },
+   {
+    "concepto": "Faro delantero derecho",
+    "cantidad": 1,
+    "precio": 310.0
+   },
+   {
+    "concepto": "Mano de obra de chapa (horas)",
+    "cantidad": 4,
+    "precio": 52.5
+   },
+   {
+    "concepto": "Cambio de aceite y filtro",
+    "cantidad": 1,
+    "precio": 120.0
+   },
+   {
+    "concepto": "Pastillas de freno delanteras",
+    "cantidad": 1,
+    "precio": 180.0
+   }
+  ]
+ },
+ {
+  "expediente": "2026-0045",
+  "numero": "F-2026/1175",
+  "fecha": "16/11/2026",
+  "taller": {
+   "nombre": "Talleres Turia, S.L.",
+   "cif": "B46000042",
+   "direccion": "Av. del Puerto 114, 46023 Valencia"
+  },
+  "cliente": "Javier Ortega Ruiz",
+  "vehiculo": "Ford Focus",
+  "matricula": "2468 BCD",
+  "lineas": [
+   {
+    "concepto": "Aleta delantera izquierda",
+    "cantidad": 1,
+    "precio": 395.54
+   },
+   {
+    "concepto": "Pintura de aleta",
+    "cantidad": 1,
+    "precio": 175.0
+   },
+   {
+    "concepto": "Mano de obra de chapa (horas)",
+    "cantidad": 3,
+    "precio": 55.0
+   }
+  ]
+ },
+ {
+  "expediente": "2026-0046",
+  "numero": "R-9981",
+  "fecha": "28/10/2026",
+  "taller": {
+   "nombre": "Carrocerías El Cabanyal",
+   "cif": "B46000046",
+   "direccion": "C/ Escalante 201, 46011 Valencia"
+  },
+  "cliente": "Carmen Vidal Torres",
+  "vehiculo": "Volkswagen Golf",
+  "matricula": "3456 JKL",
+  "lineas": [
+   {
+    "concepto": "Portón trasero",
+    "cantidad": 1,
+    "precio": 890.0
+   },
+   {
+    "concepto": "Paragolpes trasero",
+    "cantidad": 1,
+    "precio": 510.0
+   },
+   {
+    "concepto": "Pintura de portón y paragolpes",
+    "cantidad": 1,
+    "precio": 420.0
+   },
+   {
+    "concepto": "Mano de obra de chapa (horas)",
+    "cantidad": 6,
+    "precio": 60.0
+   }
+  ]
+ },
+ {
+  "expediente": "2026-0047",
+  "numero": "A-00571",
+  "fecha": "23/11/2026",
+  "taller": {
+   "nombre": "Chapa y Pintura Benimaclet",
+   "cif": "B46000043",
+   "direccion": "C/ Emilio Baró 27, 46020 Valencia"
+  },
+  "cliente": "Luis Herrero Gil",
+  "vehiculo": "Peugeot 308",
+  "matricula": "1357 MNP",
+  "lineas": [
+   {
+    "concepto": "Capó",
+    "cantidad": 1,
+    "precio": 610.0
+   },
+   {
+    "concepto": "Paragolpes delantero",
+    "cantidad": 1,
+    "precio": 455.33
+   },
+   {
+    "concepto": "Radiador",
+    "cantidad": 1,
+    "precio": 365.0
+   },
+   {
+    "concepto": "Mano de obra de chapa y mecánica (horas)",
+    "cantidad": 6,
+    "precio": 55.0
+   }
+  ]
+ },
+ {
+  "expediente": "2026-0048",
+  "numero": "L-20455",
+  "fecha": "19/11/2026",
+  "taller": {
+   "nombre": "Lunas Levante, S.L.",
+   "cif": "B46000048",
+   "direccion": "Av. de Ausiàs March 77, 46013 Valencia"
+  },
+  "cliente": "Nuria Campos Vega",
+  "vehiculo": "Kia Ceed",
+  "matricula": "8642 RST",
+  "lineas": [
+   {
+    "concepto": "Parabrisas laminado con sensor de lluvia",
+    "cantidad": 1,
+    "precio": 290.5
+   },
+   {
+    "concepto": "Sustitución y calibración de cámara (horas)",
+    "cantidad": 1,
+    "precio": 50.0
+   }
+  ]
+ },
+ {
+  "expediente": "2026-0049",
+  "numero": "F-2026/1202",
+  "fecha": "25/11/2026",
+  "taller": {
+   "nombre": "Talleres Turia, S.L.",
+   "cif": "B46000042",
+   "direccion": "Av. del Puerto 114, 46023 Valencia"
+  },
+  "cliente": "Sergio Navas Luna",
+  "vehiculo": "Hyundai i30",
+  "matricula": "7531 VWX",
+  "lineas": [
+   {
+    "concepto": "Reparación de chapa de puerta trasera derecha",
+    "cantidad": 1,
+    "precio": 289.63
+   },
+   {
+    "concepto": "Pintura de puerta trasera",
+    "cantidad": 1,
+    "precio": 190.0
+   },
+   {
+    "concepto": "Mano de obra de chapa (horas)",
+    "cantidad": 3,
+    "precio": 55.0
+   }
+  ]
+ }
+]

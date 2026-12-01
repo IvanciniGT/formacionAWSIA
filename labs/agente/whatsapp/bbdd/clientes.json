@@ -1,0 +1,58 @@
+[
+ {
+  "nombre": "Laura García Soler",
+  "matricula": "1234 ABC",
+  "vehiculo": "Seat León",
+  "telefono": "+34612345678",
+  "poliza": "todo riesgo con franquicia",
+  "franquicia_euros": 300
+ },
+ {
+  "nombre": "Andrés Molina Rey",
+  "matricula": "5678 DEF",
+  "vehiculo": "Renault Clio",
+  "telefono": "+34622334455",
+  "poliza": "terceros",
+  "franquicia_euros": 0
+ },
+ {
+  "nombre": "Marta Soler Pons",
+  "matricula": "9012 GHI",
+  "vehiculo": "Toyota Corolla",
+  "telefono": "+34655443322",
+  "poliza": "todo riesgo",
+  "franquicia_euros": 0
+ },
+ {
+  "nombre": "Javier Ortega Ruiz",
+  "matricula": "2468 BCD",
+  "vehiculo": "Ford Focus",
+  "telefono": "+34699887766",
+  "poliza": "todo riesgo con franquicia",
+  "franquicia_euros": 300
+ },
+ {
+  "nombre": "Nuria Campos Vega",
+  "matricula": "8642 RST",
+  "vehiculo": "Kia Ceed",
+  "telefono": "+34655010203",
+  "poliza": "todo riesgo con franquicia",
+  "franquicia_euros": 300
+ },
+ {
+  "nombre": "Emma Wilson",
+  "matricula": "7531 VWX",
+  "vehiculo": "Hyundai i30",
+  "telefono": "+447700900123",
+  "poliza": "todo riesgo",
+  "franquicia_euros": 0
+ },
+ {
+  "nombre": "Claire Dubois",
+  "matricula": "1357 MNP",
+  "vehiculo": "Peugeot 308",
+  "telefono": "+33612345678",
+  "poliza": "todo riesgo con franquicia",
+  "franquicia_euros": 150
+ }
+]
