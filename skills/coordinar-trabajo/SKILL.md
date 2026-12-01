@@ -17,13 +17,21 @@ Si falla, PARA y responde con el error.
 
 ## Paso 2. Pasa el texto del cliente a español
 
-Usa la skill `traducir` con destino `es`.
+El texto del cliente está en `/tmp/caso/mensaje.txt`. La skill `traducir` lo espera en
+`/tmp/mensaje.txt`, así que primero cópialo:
+
+```bash
+cp /tmp/caso/mensaje.txt /tmp/mensaje.txt
+```
+
+Después usa la skill `traducir` con destino `es`.
 Apunta el idioma detectado: es el IDIOMA DEL CLIENTE.
 Si el idioma detectado ya es `es`, trabaja con el texto original.
 
 ## Paso 3. Mide el enfado
 
 Usa la skill `medir-enfado` con el texto en español.
+Recuerda que esa skill espera el texto en `/tmp/mensaje-enfado.txt`: escríbelo ahí antes.
 
 ## Paso 4. Extrae los datos
 
@@ -50,7 +58,8 @@ Usa la skill `componer-mensaje-de-respuesta`. Lo que hay que comunicar según la
 
 ## Paso 7. OBLIGATORIO si el idioma del cliente NO es `es`: traduce la respuesta
 
-Usa la skill `traducir` para pasar la respuesta al idioma del cliente.
+Escribe la respuesta en español en `/tmp/mensaje.txt` y usa la skill `traducir`
+con destino el idioma del cliente.
 El cliente NUNCA debe recibir una respuesta en un idioma que no sea el suyo.
 
 ## Paso 8. Guarda el resultado
