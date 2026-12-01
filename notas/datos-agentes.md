@@ -5,17 +5,17 @@ cómo se llama y qué formato tiene.
 
 ## Resumen
 
-| Dato                                                                              | Valor                                                                                        |
-|-----------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
-| Cuenta de AWS                                                                     | `820634527231`                                                                               |
-| Región del agente (Bedrock AgentCore) | Europa (Irlanda) `eu-west-1`, la misma que todo lo demás. También funciona en Estocolmo |
-| Región de los buckets y de Translate, Transcribe, Polly, Comprehend y Rekognition | Europa (Irlanda) `eu-west-1`                                                                 |
-| Nombre de tu agente                                                               | `agente_whatsapp_alumnoN`                                                                    |
-| Modelo | Amazon Nova 2 Lite (perfil EU), temperatura 0. **Hay que cambiarlo: el que viene por defecto no funciona** |
-| Rol de ejecución del agente                                                       | Uno **nuevo**, creado por la consola al crear tu agente. Hay que darle permisos (apartado 9) |
-| Memoria del agente                                                                | **Desactivada**                                                                              |
-| Tu bucket                                                                         | `curso-ia-agente-alumnoN-820634527231`                                                       |
-| Base de datos de clientes (común)                                                 | `s3://curso-ia-agente-bbdd-820634527231/clientes.json`                                       |
+| Dato                                                                              | Valor                                                                                                      |
+|-----------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
+| Cuenta de AWS                                                                     | `820634527231`                                                                                             |
+| Región del agente (Bedrock AgentCore)                                             | Europa (Irlanda) `eu-west-1`, la misma que todo lo demás. También funciona en Estocolmo                    |
+| Región de los buckets y de Translate, Transcribe, Polly, Comprehend y Rekognition | Europa (Irlanda) `eu-west-1`                                                                               |
+| Nombre de tu agente                                                               | `agente_whatsapp_alumnoN`                                                                                  |
+| Modelo                                                                            | Amazon Nova 2 Lite (perfil EU), temperatura 0. **Hay que cambiarlo: el que viene por defecto no funciona** |
+| Rol de ejecución del agente                                                       | Uno **nuevo**, creado por la consola al crear tu agente. Hay que darle permisos (apartado 9)               |
+| Memoria del agente                                                                | **Desactivada**                                                                                            |
+| Tu bucket                                                                         | `curso-ia-agente-alumnoN-820634527231`                                                                     |
+| Base de datos de clientes (común)                                                 | `s3://curso-ia-agente-bbdd-820634527231/clientes.json`                                                     |
 
 > **Desactiva la memoria del agente.** Viene activada por defecto y hace que el
 > agente arrastre recuerdos de una conversación a otra: le pides el caso `wa-01` y
