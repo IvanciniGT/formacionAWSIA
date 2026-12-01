@@ -2,3 +2,4 @@
 .venv/
 infra/despliegue.json
 __pycache__/
+infra/.prueba_de_cero.json
