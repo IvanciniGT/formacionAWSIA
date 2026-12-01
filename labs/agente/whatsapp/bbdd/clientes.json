@@ -54,5 +54,85 @@
   "telefono": "+33612345678",
   "poliza": "todo riesgo con franquicia",
   "franquicia_euros": 150
+ },
+ {
+  "nombre": "Carmen Vidal Torres",
+  "matricula": "3456 JKL",
+  "vehiculo": "Volkswagen Golf",
+  "telefono": "+34644556677",
+  "poliza": "todo riesgo con franquicia",
+  "franquicia_euros": 300
+ },
+ {
+  "nombre": "Luis Herrero Gil",
+  "matricula": "4680 FGH",
+  "vehiculo": "Citroën C4",
+  "telefono": "+34633221100",
+  "poliza": "terceros",
+  "franquicia_euros": 0
+ },
+ {
+  "nombre": "Sergio Navas Luna",
+  "matricula": "9753 KLM",
+  "vehiculo": "Opel Corsa",
+  "telefono": "+34677889900",
+  "poliza": "todo riesgo con franquicia",
+  "franquicia_euros": 500
+ },
+ {
+  "nombre": "Elena Prieto Sanz",
+  "matricula": "2046 NPR",
+  "vehiculo": "Mazda CX-5",
+  "telefono": "+34611223344",
+  "poliza": "todo riesgo",
+  "franquicia_euros": 0
+ },
+ {
+  "nombre": "Pablo Rubio Marín",
+  "matricula": "6802 STV",
+  "vehiculo": "Dacia Sandero",
+  "telefono": "+34688776655",
+  "poliza": "terceros",
+  "franquicia_euros": 0
+ },
+ {
+  "nombre": "Isabel Cano Durán",
+  "matricula": "1593 WXY",
+  "vehiculo": "BMW Serie 1",
+  "telefono": "+34622110099",
+  "poliza": "todo riesgo con franquicia",
+  "franquicia_euros": 600
+ },
+ {
+  "nombre": "Hans Müller",
+  "matricula": "8024 BCF",
+  "vehiculo": "Skoda Octavia",
+  "telefono": "+4915112345678",
+  "poliza": "todo riesgo con franquicia",
+  "franquicia_euros": 300
+ },
+ {
+  "nombre": "Giulia Rossi",
+  "matricula": "5179 DGH",
+  "vehiculo": "Fiat 500",
+  "telefono": "+393331234567",
+  "poliza": "terceros",
+  "franquicia_euros": 0
+ },
+ {
+  "nombre": "Miguel Ángel Ferrer Roca",
+  "matricula": "3690 JKN",
+  "vehiculo": "Tesla Model 3",
+  "telefono": "+34655998877",
+  "poliza": "todo riesgo",
+  "franquicia_euros": 0
+ },
+ {
+  "nombre": "Rosa Blanco Nieto",
+  "matricula": "7412 LMP",
+  "vehiculo": "Nissan Qashqai",
+  "telefono": "+34699001122",
+  "poliza": "todo riesgo con franquicia",
+  "franquicia_euros": 150
  }
 ]
