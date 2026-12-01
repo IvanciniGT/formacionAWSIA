@@ -9,12 +9,12 @@ Sigue los pasos **en orden**. Usa la herramienta `shell` para ejecutar los coman
 tal cual están escritos, cambiando solo `BUCKET` (el nombre de tu bucket, que está
 en tus instrucciones) y `ID` (el identificador del mensaje, por ejemplo `wa-01`).
 
-**No has terminado hasta ejecutar el comando del paso 7.** No escribas resúmenes
+**No has terminado hasta ejecutar el comando del paso 10.** No escribas resúmenes
 ni explicaciones por el camino: encadena las herramientas una detrás de otra y
-escribe texto solo en el paso 8. Si te paras antes, el mensaje queda sin atender.
+escribe texto solo en el paso 11. Si te paras antes, el mensaje queda sin atender.
 
 **Si el usuario te pega el texto del mensaje directamente en el chat** en vez de
-darte un identificador, sáltate los pasos 1 y 7: trabaja con ese texto, no
+darte un identificador, sáltate los pasos 1, 7, 9 y 10: trabaja con ese texto, no
 ejecutes ningún comando y da el informe y la respuesta en el propio chat.
 
 ## Paso 1. Descarga el mensaje
@@ -83,7 +83,7 @@ Aplica **la primera** regla que se cumpla:
 
 ## Paso 6. Escribe la respuesta al cliente
 
-Escríbela primero **en español**: máximo cuatro frases, de usted, tono amable, sin
+Redáctala **en español**: máximo cuatro frases, de usted, tono amable, sin
 listas ni símbolos.
 
 - `ACEPTAR`: confirma que se ha abierto el parte, repite matrícula y fecha, y di
@@ -96,14 +96,7 @@ listas ni símbolos.
 - `ESCALAR`: pide disculpas, di que un responsable le llamará hoy mismo. No
   discutas ni des explicaciones.
 
-Después:
-
-- Si el idioma del cliente no es español, usa la skill `traducir` para pasar la
-  respuesta a su idioma.
-- Si el canal es `audio`, usa la skill `responder-con-voz` con la respuesta ya en
-  el idioma del cliente.
-
-## Paso 7. Guarda el resultado
+## Paso 7. Guarda el informe y la respuesta en español
 
 Escribe en `/tmp/ID/informe.json` un JSON con exactamente estas claves:
 
@@ -127,15 +120,32 @@ Escribe en `/tmp/ID/informe.json` un JSON con exactamente estas claves:
 }
 ```
 
-Escribe la respuesta al cliente, en su idioma, en `/tmp/ID/respuesta.txt`. Crea
-los dos ficheros con tu herramienta de escritura de ficheros (o con `shell`) y
-súbelos con este comando. Comprueba que termina sin error:
+Escribe la respuesta al cliente en `/tmp/ID/respuesta.txt`.
+
+## Paso 8. Si `idioma` no es `es`: traduce la respuesta
+
+**Obligatorio si el cliente no escribió en español.** Usa la skill `traducir` para
+pasar `/tmp/ID/respuesta.txt` al idioma del cliente y **sobrescribe**
+`/tmp/ID/respuesta.txt` con la traducción. El cliente no debe recibir nunca una
+respuesta en un idioma distinto del suyo.
+
+## Paso 9. Si `canal` es `audio`: genera la nota de voz
+
+**Obligatorio si el cliente mandó `audio.mp3`.** Usa la skill `responder-con-voz`.
+Si no la tienes, sáltate este paso.
+
+## Paso 10. Sube el resultado
 
 ```bash
 aws s3 cp /tmp/ID/informe.json s3://BUCKET/salida/ID/informe.json --region eu-west-1 && aws s3 cp /tmp/ID/respuesta.txt s3://BUCKET/salida/ID/respuesta.txt --region eu-west-1
 ```
 
-## Paso 8. Responde al usuario
+Antes de ejecutarlo, repasa:
+
+- ¿`idioma` no es `es`? Entonces `respuesta.txt` tiene que estar ya traducida (paso 8).
+- ¿`canal` es `audio`? Entonces tienes que haber hecho el paso 9.
+
+## Paso 11. Responde al usuario
 
 Tres líneas: decisión, motivo y el texto de la respuesta enviada al cliente.
 
