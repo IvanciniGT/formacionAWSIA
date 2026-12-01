@@ -13,16 +13,16 @@ agente `agente_whatsapp_formador`, el modelo Nova 2 Lite y las skills de
 | 0 | Repositorio, bucket y agente | GitHub, S3, AgentCore | Funciona (creado por API; la consola no la he visto) |
 | 1 | Skill `atender-parte`, texto pegado en el chat | Ninguno | Sin ejecutar tal cual; el paso 2, que lo incluye, funciona |
 | 2 | El mensaje llega y sale como ficheros | S3 | **Funciona** (`wa-01`, `wa-02`, `wa-03`) |
-| 3 | Skill `contrastar-cliente` | S3 | **Funciona** en texto; se atasca a veces (ver avisos) |
-| 4 | Skill `traducir` | Translate | **Funciona** (`wa-04`, inglés) |
+| 3 | Skill `contrastar-cliente` | S3 | **Funciona** (`wa-03` rechazado, `wa-02`, `wa-01`) |
+| 4 | Skill `traducir` | Translate | **Funciona** (`wa-04`: respuesta en inglés) |
 | 5 | Skill `transcribir-audio` | Transcribe | **Funciona** (`wa-05`) |
-| 6 | Skill `responder-con-voz` | Polly | **Falla**: el agente no llega al final |
-| 7 | Skill `medir-enfado` | Comprehend | **Falla** con audio (`wa-06`); funciona con texto (`wa-01`) |
-| 8 | Skill `analizar-imagen` | Rekognition | **Falla**: analiza la foto bien, pero decide mal o no termina |
+| 6 | Skill `responder-con-voz` | Polly | **Funciona a medias**: genera el MP3, pero en `wa-08` la respuesta salió en español en vez de en francés |
+| 7 | Skill `medir-enfado` | Comprehend | **Funciona** (`wa-06` escalado, con nota de voz) |
+| 8 | Skill `analizar-imagen` | Rekognition | **Funciona** (`wa-07`: pide confirmar la identidad) |
 
-Los comandos de los seis servicios funcionan desde la consola del agente. Lo que
-falla en los pasos 6 a 8 es el agente, no los servicios: ver
-[Avisos](#avisos-lo-que-ha-salido-en-las-pruebas).
+Los pasos 3 a 8 se probaron con las skills tal como están ahora en el repositorio.
+El paso 2 se probó con una versión anterior de `atender-parte` y no se ha repetido
+con la actual.
 
 ---
 
@@ -198,18 +198,22 @@ Skills: [responder-con-voz](skills/responder-con-voz/SKILL.md) (Polly),
 | `wa-06` | `ESCALAR` | Cliente muy enfadado que amenaza con denunciar |
 | `wa-07` | `PEDIR_INFORMACION` | Escribe desde un teléfono que no es el registrado |
 
-**Hoy estos pasos no funcionan con Nova 2 Lite.** Ver el aviso siguiente.
+Fallo conocido: en `wa-08` el agente detecta el francés y elige la voz francesa,
+pero se salta la traducción de vuelta, así que la voz francesa lee una respuesta
+en español.
 
 ---
 
 ## Avisos: lo que ha salido en las pruebas
 
-**1. El agente se atasca buscando en la base de datos.** Es el fallo que rompe los
-pasos 6 a 8. En vez de leer el fichero de clientes, Nova 2 Lite se pone a
-buscar con `grep` y `jq` (que no está instalado): en `wa-08` repitió 31 veces el
-mismo `grep` cambiando un número, hasta agotar las 40 vueltas y consumir 433.000
-tokens de entrada. Cuanto más larga es la cadena (audio, traducción, base de
-datos, voz), más probable es que pase.
+**1. El agente se atascaba buscando en la base de datos.** Con la primera versión
+de `contrastar-cliente`, que le pedía buscar al cliente leyendo el fichero, Nova 2
+Lite se ponía a probar con `grep` y `jq` (que no está instalado): en `wa-08`
+repitió 31 veces el mismo `grep` cambiando un número, hasta agotar las 40 vueltas
+y consumir 433.000 tokens de entrada. **Se arregló sacando la búsqueda a un
+script** ([buscar_cliente.py](skills/contrastar-cliente/scripts/buscar_cliente.py))
+que devuelve el cliente y las discrepancias ya calculadas. Con ese cambio pasaron
+los pasos 6, 7 y 8, que antes fallaban los tres.
 
 **2. El agente anuncia lo que va a hacer y se para.** Escribe «Voy a continuar con
 el proceso» y da el turno por terminado, sin ficheros de salida.
@@ -226,15 +230,17 @@ después.
 el audio dice «uno de diciembre» y «K C E» por «Kia Ceed». Translate tradujo
 «parte» como «pièce».
 
-**6. Coste.** Un mensaje de texto consume entre 20.000 y 45.000 tokens de entrada;
-uno de audio que termina bien, unos 60.000.
+**6. Coste.** Un mensaje de texto consume entre 35.000 y 75.000 tokens de entrada;
+uno de audio con todas las skills, entre 95.000 y 125.000.
 
-Todo esto es materia de clase, pero el aviso 1 hay que resolverlo. Dos caminos:
+**7. Los pasos que van «después» se pierden.** Mientras traducir la respuesta y
+generar la voz eran dos frases al final de un paso, el agente se las saltaba.
+Al convertirlas en pasos numerados propios empezó a generar la nota de voz. La
+traducción de vuelta sigue fallando en `wa-08`.
 
-- **Lo determinista, a un script.** Buscar un cliente por matrícula o teléfono es
-  un `if`: no es trabajo para el modelo. La skill debe dar un comando que devuelva
-  directamente el cliente y las discrepancias.
-- **Un modelo más capaz** para las cadenas largas, comparando acierto y coste.
+La lección que deja el aviso 1 es la del curso: buscar un cliente por matrícula
+es un `if`, no trabajo para el modelo. Al pasarlo a un script el agente dejó de
+atascarse, gastó menos y acertó más.
 
 ## Cómo repetir las comprobaciones
 
