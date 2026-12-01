@@ -74,12 +74,15 @@ def preparar(s, cuenta):
         "systemPrompt": [{"text": (W / "prompt_sistema.md").read_text(encoding="utf-8").replace("{bucket}", bucket)}],
         "maxIterations": 40, "timeoutSeconds": 600,
     }
+    # Con la memoria gestionada (el valor por defecto) el agente mezcla conversaciones:
+    # se le pidió wa-01 y atendió wa-03, que era el mensaje de la sesión anterior.
+    sin_memoria = {"disabled": {}}
     existente = next((h for h in ac.list_harnesses(maxResults=100).get("harnesses", []) if h["harnessName"] == c.HARNESS_WHATSAPP), None)
     if existente:
         harness_id = existente["harnessId"]
-        ac.update_harness(harnessId=harness_id, executionRoleArn=rol, **configuracion)
+        ac.update_harness(harnessId=harness_id, executionRoleArn=rol, memory={"optionalValue": sin_memoria}, **configuracion)
     else:
-        harness_id = ac.create_harness(harnessName=c.HARNESS_WHATSAPP, executionRoleArn=rol, **configuracion)["harness"]["harnessId"]
+        harness_id = ac.create_harness(harnessName=c.HARNESS_WHATSAPP, executionRoleArn=rol, memory=sin_memoria, **configuracion)["harness"]["harnessId"]
     c.esperar(f"agente {c.HARNESS_WHATSAPP}", lambda: ac.get_harness(harnessId=harness_id)["harness"], segundos=600)
     time.sleep(8)  # la política nueva del rol tarda unos segundos en propagarse
 
