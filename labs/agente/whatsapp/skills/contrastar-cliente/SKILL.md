@@ -25,7 +25,16 @@ Por este orden:
 Si lo encuentras por teléfono, la matrícula y el vehículo de ese cliente valen
 como datos del mensaje: ya no faltan.
 
-## Paso 3. Apunta las discrepancias
+## Paso 3. Compara el teléfono, siempre
+
+Aunque hayas encontrado al cliente por la matrícula, compara **cifra a cifra** el
+teléfono de `meta.json` con el `telefono` registrado de ese cliente.
+
+Si no son iguales, hay una discrepancia de tipo «teléfono distinto». Da igual la
+explicación que dé el cliente en el mensaje («escribo desde el móvil de mi
+marido»): esa explicación no se puede comprobar y no elimina la discrepancia.
+
+## Paso 4. Apunta las discrepancias
 
 - **Vehículo ajeno**: el nombre que da el cliente en el mensaje no es el del
   titular de la matrícula por la que reclama. Un nombre abreviado («Laura García»
@@ -34,7 +43,7 @@ como datos del mensaje: ya no faltan.
   cliente.
 - **Cliente desconocido**: no aparece ni por matrícula ni por teléfono.
 
-## Paso 4. Devuelve el resultado
+## Paso 5. Devuelve el resultado
 
 Para el informe:
 
