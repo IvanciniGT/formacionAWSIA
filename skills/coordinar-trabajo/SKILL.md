@@ -27,7 +27,14 @@ cp /tmp/caso/mensaje.txt /tmp/mensaje.txt
 ```
 
 Después usa la skill `traducir` con destino `es`.
-Apunta el idioma detectado: es el IDIOMA DEL CLIENTE.
+
+La salida de la traducción empieza por el código del idioma detectado (`es`, `en`, `fr`...).
+Ese es el IDIOMA DEL CLIENTE. Guárdalo, cambiando `CODIGO` por ese código:
+
+```bash
+echo CODIGO > /tmp/caso/idioma.txt
+```
+
 Si el idioma detectado ya es `es`, trabaja con el texto original.
 
 ## Paso 3. Mide el enfado
@@ -41,15 +48,20 @@ Usa la skill `extraer-datos-de-un-texto` con el texto en español.
 
 ## Paso 5. Decide
 
-Decide en silencio, SIN ESCRIBIR la decisión, y pasa directamente al paso 6.
-Aplica LA PRIMERA regla que se cumpla:
+1. Comprueba qué datos faltan con este comando:
 
-1. `ESCALAR`: el enfado es `alto` Y ADEMÁS el cliente se queja del servicio o amenaza con denunciar.
-2. `PEDIR_INFORMACION`: falta alguno de estos datos:
-   matrícula, fecha del suceso, descripción del suceso, descripción de los daños.
-3. `ACEPTAR`: en cualquier otro caso.
+```bash
+python3 -c "import json; d=json.load(open('/tmp/caso/datos.json')); print('FALTAN:', [k for k in ('matricula','fecha_suceso','descripcion_suceso','descripcion_danos') if not d.get(k)])"
+```
+
+2. Aplica LA PRIMERA regla que se cumpla. Decide en silencio y pasa directamente al paso 6:
+
+   1. `ESCALAR`: el enfado es `alto` Y ADEMÁS el cliente se queja del servicio o amenaza con denunciar.
+   2. `PEDIR_INFORMACION`: el comando ha devuelto algún dato en `FALTAN`. Aunque solo falte uno.
+   3. `ACEPTAR`: `FALTAN` está vacío (`FALTAN: []`).
 
 Contar un accidente siempre suena negativo. Un enfado `alto` sin queja ni amenaza NO es motivo para escalar.
+NO aceptes un caso al que le faltan datos.
 
 ## Paso 6. Compón la respuesta al cliente
 
@@ -61,6 +73,14 @@ Usa la skill `componer-mensaje-de-respuesta`. Lo que hay que comunicar según la
 
 ## Paso 7. OBLIGATORIO si el idioma del cliente NO es `es`: traduce la respuesta
 
+Mira cuál es el idioma del cliente:
+
+```bash
+cat /tmp/caso/idioma.txt
+```
+
+Si es `es`, salta al paso 8. Si es cualquier otro:
+
 Escribe la respuesta en español en `/tmp/mensaje.txt` y usa la skill `traducir`
 con destino el idioma del cliente.
 El cliente NUNCA debe recibir una respuesta en un idioma que no sea el suyo.
@@ -68,6 +88,7 @@ El cliente NUNCA debe recibir una respuesta en un idioma que no sea el suyo.
 ## Paso 8. Guarda el resultado
 
 Usa la skill `guardar-datos-caso`.
+En el informe, `idioma` es el contenido de `/tmp/caso/idioma.txt`.
 
 ## Paso 9. Responde al usuario
 
