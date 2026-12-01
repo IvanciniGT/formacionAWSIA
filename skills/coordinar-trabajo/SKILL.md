@@ -8,7 +8,9 @@ description:   Proceso completo para atender un caso de WhatsApp de un cliente q
 Esta skill no ejecuta nada por sí misma: te dice QUÉ skill usar en cada paso.
 Sigue los pasos EN ORDEN y sin saltarte ninguno.
 NO HAS TERMINADO hasta completar el paso 8.
-No escribas explicaciones por el camino: encadena un paso detrás de otro.
+NO ESCRIBAS NINGÚN TEXTO ENTRE PASOS: ni resúmenes, ni «ahora voy a...».
+Cada paso termina llamando a una herramienta. El único texto que escribes es el del paso 9.
+Si escribes texto antes, el caso se queda a medias y sin guardar.
 
 ## Paso 1. Obtén los datos del caso
 
@@ -39,6 +41,7 @@ Usa la skill `extraer-datos-de-un-texto` con el texto en español.
 
 ## Paso 5. Decide
 
+Decide en silencio, SIN ESCRIBIR la decisión, y pasa directamente al paso 6.
 Aplica LA PRIMERA regla que se cumpla:
 
 1. `ESCALAR`: el enfado es `alto` Y ADEMÁS el cliente se queja del servicio o amenaza con denunciar.

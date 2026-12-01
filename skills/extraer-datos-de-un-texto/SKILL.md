@@ -27,6 +27,18 @@ Trabaja con el texto del cliente EN ESPAÑOL. Saca estos seis datos:
   fecha de `/tmp/caso/meta.json`.
 - NO completes un dato con lo que te parezca probable.
 
+## Qué hacer con los datos extraídos
+
+NO ESCRIBAS LOS DATOS COMO RESPUESTA! Si los escribes como texto, el caso se queda a medias.
+
+Guarda los seis datos en el fichero `/tmp/caso/datos.json`, con tu herramienta de escritura de ficheros:
+
+```json
+{"nombre": null, "matricula": null, "vehiculo": null, "fecha_suceso": null, "descripcion_suceso": null, "descripcion_danos": null}
+```
+
+En cuanto el fichero esté guardado, continúa con el siguiente paso del caso SIN ESCRIBIR NADA MÁS.
+
 ## Caso que no puedas extraer nada
 
 Si el texto está vacío o no se entiende:
