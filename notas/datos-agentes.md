@@ -365,17 +365,18 @@ aws polly synthesize-speech --region eu-west-1 --engine neural --voice-id VOZ --
 
 Una carpeta por skill, con su `SKILL.md`. Cada una hace **una sola cosa**.
 
-| Skill                | Qué hace                                                                                        | Servicio                          |
-|----------------------|-------------------------------------------------------------------------------------------------|-----------------------------------|
-| `atender-caso`       | El proceso general: lee el caso de S3, llama a las demás en orden, decide y guarda el resultado | S3                                |
-| `extraer-datos`      | Saca del texto: nombre, matrícula, vehículo, fecha, suceso y daños                              | Ninguno: lo hace el propio agente |
-| `contrastar-cliente` | Busca al cliente en la base de datos y detecta discrepancias                                    | S3                                |
-| `traducir`           | Detecta el idioma y traduce                                                                     | Translate                         |
-| `medir-enfado`       | Mide el nivel de enfado: `bajo`, `medio` o `alto`                                               | Comprehend                        |
-| `transcribir-audio`  | Pasa la nota de voz a texto                                                                     | Transcribe                        |
-| `analizar-imagen`    | Dice qué hay en la foto y qué texto se lee                                                      | Rekognition                       |
-| `redactar-respuesta` | Escribe el mensaje para el cliente                                                              | Bedrock                           |
-| `responder-con-voz`  | Convierte la respuesta en una nota de voz                                                       | Polly                             |
+| Skill                           | Qué hace                                                             | Con qué                                     |
+|---------------------------------|----------------------------------------------------------------------|---------------------------------------------|
+| `obtener-datos-caso`            | Copia los ficheros del caso desde S3 al entorno del agente           | S3                                          |
+| `traducir`                      | Detecta el idioma y traduce                                          | Translate                                   |
+| `medir-enfado`                  | Mide el nivel de enfado: `bajo`, `medio` o `alto`                    | Comprehend                                  |
+| `extraer-datos-de-un-texto`     | Saca del texto: nombre, matrícula, vehículo, fecha, suceso y daños   | El propio agente, sin herramientas externas |
+| `componer-mensaje-de-respuesta` | Escribe el mensaje para el cliente                                   | Bedrock, con un modelo Claude Sonnet        |
+| `guardar-datos-caso`            | Sube a S3 el informe y la respuesta                                  | S3                                          |
+| `coordinar-trabajo`             | El proceso completo: dice qué skill usar en cada paso y cómo decidir | El propio agente                            |
+
+Esta primera versión atiende casos de **texto**. Las notas de voz, las fotos y el
+contraste con la base de datos de clientes vendrán después.
 
 Un `SKILL.md` tiene dos partes:
 
@@ -446,7 +447,7 @@ Petición del sistema:
 Eres el agente que atiende el WhatsApp de partes de coche de una aseguradora.
 Tu bucket de trabajo es: curso-ia-agente-alumnoN-820634527231
 
-Para atender un caso usa siempre la skill `atender-caso` y sigue sus pasos.
+Para atender un caso usa siempre la skill `coordinar-trabajo` y sigue sus pasos.
 Si te piden otra cosa, di que no es tu función.
 ```
 
@@ -515,7 +516,7 @@ Deben salir las ocho carpetas. Si da `AccessDenied`, revisa el paso 4.
 Atiende el caso wa-01
 ```
 
-Lo primero que debe verse en el rastreo es la carga de la skill `atender-caso`. Si
+Lo primero que debe verse en el rastreo es la carga de la skill `coordinar-trabajo`. Si
 no aparece, revisa la URL, la ruta y la `description` de la skill.
 
 ### Si cambias una skill

@@ -1,5 +1,5 @@
 ---
-name:          extraer-datos
+name:          extraer-datos-de-un-texto
 description:   Instrucciones para extraer los datos de un parte (nombre, matrícula, vehículo, fecha, suceso y daños) del texto que ha escrito o dictado un cliente. Úsala siempre que tengas el texto del cliente en español y necesites sus datos.
 ---
 
@@ -26,7 +26,6 @@ Trabaja con el texto del cliente EN ESPAÑOL. Saca estos seis datos:
 - Si la fecha es relativa («ayer», «esta mañana», «el sábado»), calcúlala a partir de la
   fecha de `/tmp/caso/meta.json`.
 - NO completes un dato con lo que te parezca probable.
-- NO uses la base de datos de clientes para rellenar: eso lo hace otra skill.
 
 ## Caso que no puedas extraer nada
 

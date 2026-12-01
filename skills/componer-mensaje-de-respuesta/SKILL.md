@@ -1,9 +1,9 @@
 ---
-name:          redactar-respuesta
-description:   Instrucciones para redactar el mensaje de respuesta al cliente usando un modelo de Bedrock. Úsala cuando ya esté decidido qué hay que contestar al cliente y haya que escribir el texto final del mensaje.
+name:          componer-mensaje-de-respuesta
+description:   Instrucciones para componer el mensaje de respuesta al cliente usando un modelo de Bedrock. Úsala cuando ya esté decidido qué hay que contestar al cliente y haya que escribir el texto final del mensaje.
 ---
 
-# Cómo redactar el mensaje de respuesta al cliente
+# Cómo componer el mensaje de respuesta al cliente
 
 El mensaje lo va a redactar el modelo **Claude Sonnet** a través de **Amazon Bedrock**.
 NO REDACTES EL MENSAJE POR TU CUENTA!
