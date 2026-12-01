@@ -1,4 +1,4 @@
-
+Esto es un cambio depués del primer commit!
 
 # Encabezado 1
 ## Encabezado 2
@@ -104,6 +104,8 @@ graph TD
     A[Tarea 1] --> B[Tarea 2]
     B --> C[Tarea 3]
 ```
+
+---
 
 Un diagrama de estados: el ciclo de vida de un agente de IA atendiendo una petición.
 Tiene estados compuestos (un estado con estados dentro), decisiones y notas.

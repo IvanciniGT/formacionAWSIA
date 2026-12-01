@@ -126,3 +126,16 @@ GITHUB (Microsoft) es un servicio de alojamiento de repositorios remotos de git,
     (working directory)                     (staging area)                                (repository)
 
 ---
+
+
+git init          # Inicializa un repo local de git en vuestra carpeta (Crea una carpeta .git)
+git add :/        # Copiar los ficheros de nuestra carpeta al área de staging
+
+git config user.name "Iván Osuna"
+git config user.email "ivan.osuna.ayuste@gmail.com"
+git config --local --list 
+
+git commit -m "Alta del agente"     # Generamos commit (BACKUP)
+git branch -M main                  # Crear una rama nueva llamada main (Renombrar la rama actual a main)
+git remote add origin https://github.com/IvanciniGT/agenteAWS.git    # Vincular el remoto de github a mi repo local
+git push -u origin main    # Copiar mi rama main al repositorio remoto en GitHub
