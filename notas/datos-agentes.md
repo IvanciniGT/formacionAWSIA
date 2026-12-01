@@ -5,25 +5,26 @@ cómo se llama y qué formato tiene.
 
 ## Resumen
 
-| Dato                                                                              | Valor                                                                |
-|-----------------------------------------------------------------------------------|----------------------------------------------------------------------|
-| Cuenta de AWS                                                                     | `820634527231`                                                       |
-| Región del agente (Bedrock AgentCore)                                             | Europa (Estocolmo) `eu-north-1`                                      |
-| Región de los buckets y de Translate, Transcribe, Polly, Comprehend y Rekognition | Europa (Irlanda) `eu-west-1`                                         |
-| Nombre de tu agente                                                               | `agente_whatsapp_alumnoN`                                            |
-| Modelo                                                                            | Amazon Nova 2 Lite (perfil EU), temperatura 0                        |
-| Rol de ejecución del agente                                                       | `agente-siniestros-harness` (ya existe: elígelo, no crees uno nuevo) |
-| Memoria del agente                                                                | **Desactivada**                                                      |
-| Tu bucket                                                                         | `curso-ia-agente-alumnoN-820634527231`                               |
-| Base de datos de clientes (común)                                                 | `s3://curso-ia-agente-bbdd-820634527231/clientes.json`               |
+| Dato                                                                              | Valor                                                                                        |
+|-----------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
+| Cuenta de AWS                                                                     | `820634527231`                                                                               |
+| Región del agente (Bedrock AgentCore)                                             | Europa (Estocolmo) `eu-north-1`                                                              |
+| Región de los buckets y de Translate, Transcribe, Polly, Comprehend y Rekognition | Europa (Irlanda) `eu-west-1`                                                                 |
+| Nombre de tu agente                                                               | `agente_whatsapp_alumnoN`                                                                    |
+| Modelo                                                                            | Amazon Nova 2 Lite (perfil EU), temperatura 0                                                |
+| Rol de ejecución del agente                                                       | Uno **nuevo**, creado por la consola al crear tu agente. Hay que darle permisos (apartado 9) |
+| Memoria del agente                                                                | **Desactivada**                                                                              |
+| Tu bucket                                                                         | `curso-ia-agente-alumnoN-820634527231`                                                       |
+| Base de datos de clientes (común)                                                 | `s3://curso-ia-agente-bbdd-820634527231/clientes.json`                                       |
 
 > **Desactiva la memoria del agente.** Viene activada por defecto y hace que el
 > agente arrastre recuerdos de una conversación a otra: le pides el caso `wa-01` y
 > atiende el de la conversación anterior.
 
-> **El rol del agente solo puede usar buckets cuyo nombre empiece por
-> `curso-ia-agente-`.** Si creas otro bucket con otro nombre, tu agente no podrá
-> leerlo ni escribir en él.
+> **No reutilices nada de otros agentes.** Agente nuevo y rol nuevo. El rol que crea
+> la consola solo sabe invocar modelos: sin los permisos del apartado 9, tu agente
+> no podrá leer tu bucket ni usar Translate, Transcribe, Polly, Comprehend o
+> Rekognition.
 
 ---
 
@@ -252,18 +253,17 @@ escribió texto, nota de voz si mandó una nota de voz.
 El agente puede ejecutar comandos en su propia consola. Ahí tiene instalados
 `aws`, `python3` con `boto3`, `git` y `curl`. **No tiene `jq`.**
 
-Con el rol `agente-siniestros-harness` puede:
+Con los permisos del apartado 9, su rol puede:
 
-| Servicio    | Qué puede hacer                                        |
-|-------------|--------------------------------------------------------|
-| S3          | Leer y escribir en los buckets `curso-ia-agente-*`     |
-| Translate   | Traducir texto y detectar el idioma                    |
-| Transcribe  | Lanzar y consultar trabajos de transcripción           |
-| Polly       | Generar voz                                            |
-| Comprehend  | Detectar sentimiento, idioma, entidades y frases clave |
-| Rekognition | Detectar etiquetas y texto en imágenes                 |
-| Textract    | Leer texto, formularios y facturas                     |
-| Bedrock     | Invocar modelos                                        |
+| Servicio    | Qué puede hacer                                            |
+|-------------|------------------------------------------------------------|
+| S3          | Leer y escribir en tu bucket y leer el de la base de datos |
+| Translate   | Traducir texto y detectar el idioma                        |
+| Transcribe  | Lanzar y consultar trabajos de transcripción               |
+| Polly       | Generar voz                                                |
+| Comprehend  | Detectar sentimiento, idioma, entidades y frases clave     |
+| Rekognition | Detectar etiquetas y texto en imágenes                     |
+| Bedrock     | Invocar modelos                                            |
 
 Todos los comandos de `aws` hacia los buckets y hacia estos servicios llevan
 `--region eu-west-1`, porque el agente trabaja por defecto en Estocolmo.
@@ -271,7 +271,7 @@ Todos los comandos de `aws` hacia los buckets y hacia estos servicios llevan
 ## 7. Los comandos que necesita el agente
 
 Son los que tienes que escribir dentro de tus skills. Están todos probados desde
-la consola de un agente con el rol `agente-siniestros-harness`.
+la consola de un agente.
 
 En todos, cambia `BUCKET` por el nombre de tu bucket e `ID` por el identificador
 del caso (`wa-01`…).
@@ -361,21 +361,164 @@ aws polly synthesize-speech --region eu-west-1 --engine neural --voice-id VOZ --
 - **`jq` no está instalado** en el entorno del agente. Para leer un JSON, usa
   `--query` de la propia CLI o `python3`.
 
-## 8. Cómo darle las skills al agente
+## 8. Las skills que hay que crear
 
-Las skills viven en un repositorio **público** de GitHub, una carpeta por skill:
+Una carpeta por skill, con su `SKILL.md`. Cada una hace **una sola cosa**.
 
-```text
-skills/traducir/SKILL.md
-skills/medir-enfado/SKILL.md
+| Skill                | Qué hace                                                                                        | Servicio                          |
+|----------------------|-------------------------------------------------------------------------------------------------|-----------------------------------|
+| `atender-caso`       | El proceso general: lee el caso de S3, llama a las demás en orden, decide y guarda el resultado | S3                                |
+| `extraer-datos`      | Saca del texto: nombre, matrícula, vehículo, fecha, suceso y daños                              | Ninguno: lo hace el propio agente |
+| `contrastar-cliente` | Busca al cliente en la base de datos y detecta discrepancias                                    | S3                                |
+| `traducir`           | Detecta el idioma y traduce                                                                     | Translate                         |
+| `medir-enfado`       | Mide el nivel de enfado: `bajo`, `medio` o `alto`                                               | Comprehend                        |
+| `transcribir-audio`  | Pasa la nota de voz a texto                                                                     | Transcribe                        |
+| `analizar-imagen`    | Dice qué hay en la foto y qué texto se lee                                                      | Rekognition                       |
+| `redactar-respuesta` | Escribe el mensaje para el cliente                                                              | Bedrock                           |
+| `responder-con-voz`  | Convierte la respuesta en una nota de voz                                                       | Polly                             |
+
+Un `SKILL.md` tiene dos partes:
+
+```markdown
+---
+name:          nombre-de-la-skill
+description:   Qué hace y CUÁNDO hay que usarla, en una línea.
+---
+
+# Título
+
+El procedimiento: qué comando ejecutar, cómo leer su salida y qué hacer si falla.
 ```
 
-En el agente, cada skill se añade como skill de tipo **Git**:
+Cuatro reglas que ahorran muchos disgustos:
 
-| Campo | Valor                                              |
-|-------|----------------------------------------------------|
-| URL   | `https://github.com/<tu-usuario>/<tu-repositorio>` |
-| Ruta  | `skills/<nombre-de-la-skill>`                      |
+- **La `description` dice cuándo usarla**, no solo qué es. Si no, el agente no la carga.
+- **Cada cosa obligatoria, un paso numerado.** Lo que va en una frase suelta al final, se lo salta.
+- **Di también lo que NO debe hacer** y qué hacer si el comando falla.
+- **Lo que tiene una única respuesta correcta no se le pide al modelo.** Buscar un
+  cliente por matrícula es un `if`: mejor un script que devuelva el resultado.
 
-El agente descarga las skills al empezar cada conversación. Después de un
-`git push`, abre una conversación nueva para que coja los cambios.
+## 9. Montarlo todo, paso a paso
+
+### Paso 1. Subir las skills a GitHub
+
+Crea en GitHub un repositorio **público** y vacío (por ejemplo `agente-whatsapp`).
+Después, en la carpeta donde tengas la carpeta `skills/`:
+
+```bash
+git init
+git add :/
+git commit -m "Alta del agente"
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/agente-whatsapp.git
+git push -u origin main
+```
+
+Cada vez que cambies o añadas una skill:
+
+```bash
+git add :/
+git commit -m "Qué he cambiado"
+git push
+```
+
+### Paso 2. Fabricar las notas de voz
+
+El bloque de comandos del apartado 3, una sola vez, desde CloudShell.
+
+### Paso 3. Crear el agente
+
+Consola de AWS, región **Estocolmo** → Bedrock → AgentCore → crear agente *harness*.
+
+| Campo                | Valor                                                                                                            |
+|----------------------|------------------------------------------------------------------------------------------------------------------|
+| Nombre               | `agente_whatsapp_alumnoN`                                                                                        |
+| Modelo               | Nova 2 Lite → EU Amazon Nova 2 Lite, temperatura 0                                                               |
+| Petición del sistema | La de abajo, con tu número de alumno                                                                             |
+| Skills               | Una de tipo **Git** por cada skill: URL `https://github.com/TU-USUARIO/agente-whatsapp` y ruta `skills/<nombre>` |
+| Memoria              | Desactivada                                                                                                      |
+| Herramientas         | Ninguna: la consola y la lectura y escritura de ficheros vienen de serie                                         |
+| Permisos             | **Crear un rol nuevo**. Apunta su nombre: empieza por `AmazonBedrockAgentCoreHarnessDefaultServiceRole-`         |
+
+Petición del sistema:
+
+```text
+Eres el agente que atiende el WhatsApp de partes de coche de una aseguradora.
+Tu bucket de trabajo es: curso-ia-agente-alumnoN-820634527231
+
+Para atender un caso usa siempre la skill `atender-caso` y sigue sus pasos.
+Si te piden otra cosa, di que no es tu función.
+```
+
+Espera a que el agente esté en estado **READY**.
+
+### Paso 4. Dar permisos al rol del agente
+
+IAM → Roles → busca el rol del paso 3 → **Agregar permisos → Crear política
+insertada → JSON**. Pega esto, cambia `alumnoN` en las dos líneas y guárdala con el
+nombre `agente-whatsapp`:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ServiciosDeIA",
+      "Effect": "Allow",
+      "Action": [
+        "translate:TranslateText",
+        "comprehend:DetectDominantLanguage",
+        "comprehend:DetectSentiment",
+        "polly:SynthesizeSpeech",
+        "transcribe:StartTranscriptionJob",
+        "transcribe:GetTranscriptionJob",
+        "rekognition:DetectLabels",
+        "rekognition:DetectText"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BucketsDeLaPractica",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": [
+        "arn:aws:s3:::curso-ia-agente-alumnoN-820634527231",
+        "arn:aws:s3:::curso-ia-agente-alumnoN-820634527231/*",
+        "arn:aws:s3:::curso-ia-agente-bbdd-820634527231",
+        "arn:aws:s3:::curso-ia-agente-bbdd-820634527231/*"
+      ]
+    }
+  ]
+}
+```
+
+Con esto tu agente llega a tu bucket y a la base de datos de clientes, y a ningún
+otro.
+
+### Paso 5. Probar
+
+En la zona de pruebas del agente, **cada prueba en una conversación nueva**:
+
+```text
+Ejecuta aws sts get-caller-identity
+```
+
+Debe aparecer el rol del paso 3.
+
+```text
+Ejecuta aws s3 ls s3://curso-ia-agente-alumnoN-820634527231/entrada/ --region eu-west-1
+```
+
+Deben salir las ocho carpetas. Si da `AccessDenied`, revisa el paso 4.
+
+```text
+Atiende el caso wa-01
+```
+
+Lo primero que debe verse en el rastreo es la carga de la skill `atender-caso`. Si
+no aparece, revisa la URL, la ruta y la `description` de la skill.
+
+### Si cambias una skill
+
+Haz `git push` y abre una **conversación nueva**: el agente descarga las skills al
+empezar cada conversación.
