@@ -47,7 +47,7 @@ en Irlanda (`eu-west-1`).
 | `alumno5`  | Francisco Martín T.  | `curso-ia-agente-alumno5-820634527231`  |
 | `alumno6`  | Andrés N.            | `curso-ia-agente-alumno6-820634527231`  |
 | `alumno7`  | Elena S.             | `curso-ia-agente-alumno7-820634527231`  |
-| `alumno8`  | Mario A.             | `curso-ia-agente-alumno8-820634527231`  |
+| `alumno8`  | Mario A.             | `curso-ia-agente-alumno8-820634527231`  | 
 | `alumno9`  | José Ignacio L.      | `curso-ia-agente-alumno9-820634527231`  |
 | `alumno10` | Víctor A.            | `curso-ia-agente-alumno10-820634527231` |
 | `alumno11` | David D.             | `curso-ia-agente-alumno11-820634527231` |
