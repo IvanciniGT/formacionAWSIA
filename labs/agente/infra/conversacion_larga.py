@@ -50,6 +50,8 @@ def main(nombre, bucket):
                 salida += ev["contentBlockDelta"]["delta"]["text"]
             elif "messageStop" in ev:
                 parada = ev["messageStop"]["stopReason"]
+            elif "runtimeClientError" in ev or "validationException" in ev:
+                salida += f" [ERROR {ev}]"
             elif "metadata" in ev:
                 entrada += ev["metadata"]["usage"]["inputTokens"]
         print(f"\n>>> {texto}\n    [{parada} · {herramientas} herramientas · {entrada} tokens de entrada]\n    {salida.strip()[:400]}")
