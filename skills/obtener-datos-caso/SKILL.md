@@ -36,17 +36,21 @@ El fichero `meta.json` tiene esta forma:
    Copia todos los ficheros del caso a la carpeta `/tmp/caso` de tu entorno.
 
 ```bash
-mkdir -p /tmp/caso && rm -rf /tmp/caso/* && aws s3 cp s3://BUCKET/entrada/ID/ /tmp/caso/ --recursive --region eu-west-1 && ls /tmp/caso && cat /tmp/caso/meta.json
+mkdir -p /tmp/caso && rm -rf /tmp/caso/* /tmp/mensaje.txt /tmp/mensaje-enfado.txt && aws s3 cp s3://BUCKET/entrada/ID/ /tmp/caso/ --recursive --region eu-west-1 && echo ID > /tmp/caso/id.txt && ls /tmp/caso && cat /tmp/caso/meta.json && if [ -f /tmp/caso/mensaje.txt ]; then aws comprehend detect-dominant-language --region eu-west-1 --text file:///tmp/caso/mensaje.txt --query 'Languages[0].LanguageCode' --output text > /tmp/caso/idioma.txt; else echo es > /tmp/caso/idioma.txt; fi && echo "IDIOMA DEL CLIENTE: $(cat /tmp/caso/idioma.txt)"
 ```
 
 3. Si entre los ficheros está `mensaje.txt`, léelo: es el texto del cliente.
 
+El comando borra antes todo lo del caso anterior: cada caso empieza de cero.
+También deja el idioma del cliente en `/tmp/caso/idioma.txt`. NO lo cambies.
+
 ## Salida del comando
 
-Ese comando te informará de 3 cosas:
+Ese comando te informará de 4 cosas:
 - Los ficheros descargados, uno por línea, empezando por `download:`.
 - La lista de ficheros que hay en `/tmp/caso`.
 - El contenido de `meta.json`: la fecha del mensaje y el teléfono del cliente.
+- El idioma del cliente, en la última línea: `IDIOMA DEL CLIENTE: en`.
 
 ## Caso que se produzca un error al obtener los datos
 

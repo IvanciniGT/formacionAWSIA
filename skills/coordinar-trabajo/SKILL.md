@@ -6,6 +6,10 @@ description:   Proceso completo para atender un caso de WhatsApp de un cliente q
 # Cómo atender un caso de principio a fin
 
 Esta skill no ejecuta nada por sí misma: te dice QUÉ skill usar en cada paso.
+
+CADA CASO EMPIEZA DE CERO. Aunque en esta conversación ya hayas atendido otros casos,
+haz TODOS los pasos otra vez, en orden, y NO uses nada de los casos anteriores:
+ni datos, ni idioma, ni decisiones, ni respuestas.
 Sigue los pasos EN ORDEN y sin saltarte ninguno.
 NO HAS TERMINADO hasta completar el paso 8.
 NO ESCRIBAS NINGÚN TEXTO ENTRE PASOS: ni resúmenes, ni «ahora voy a...».
@@ -28,14 +32,8 @@ cp /tmp/caso/mensaje.txt /tmp/mensaje.txt
 
 Después usa la skill `traducir` con destino `es`.
 
-La salida de la traducción empieza por el código del idioma detectado (`es`, `en`, `fr`...).
-Ese es el IDIOMA DEL CLIENTE. Guárdalo, cambiando `CODIGO` por ese código:
-
-```bash
-echo CODIGO > /tmp/caso/idioma.txt
-```
-
-Si el idioma detectado ya es `es`, trabaja con el texto original.
+El idioma del cliente ya lo ha detectado el paso 1 y está en `/tmp/caso/idioma.txt`.
+Si es `es`, trabaja con el texto original.
 
 ## Paso 3. Mide el enfado
 
@@ -71,22 +69,15 @@ Usa la skill `componer-mensaje-de-respuesta`. Lo que hay que comunicar según la
 - `PEDIR_INFORMACION`: qué datos faltan, uno por uno.
 - `ESCALAR`: disculpas; un responsable le llamará hoy mismo. NO discutas.
 
-## Paso 7. Pasa la respuesta al idioma del cliente (SIEMPRE, no te lo saltes)
+## Paso 7. Guarda la respuesta EN ESPAÑOL
 
-1. Guarda el mensaje en español que ha devuelto el paso 6 en `/tmp/caso/respuesta_es.txt`.
-2. Ejecuta este comando TAL CUAL. Él solo mira el idioma del cliente y traduce si hace falta:
-
-```bash
-IDIOMA=$(cat /tmp/caso/idioma.txt); if [ "$IDIOMA" = es ]; then cp /tmp/caso/respuesta_es.txt /tmp/caso/respuesta.txt; else aws translate translate-text --region eu-west-1 --source-language-code es --target-language-code "$IDIOMA" --text file:///tmp/caso/respuesta_es.txt --query TranslatedText --output text > /tmp/caso/respuesta.txt; fi; echo "IDIOMA: $IDIOMA"; cat /tmp/caso/respuesta.txt
-```
-
-El comando deja en `/tmp/caso/respuesta.txt` la respuesta definitiva, en el idioma del cliente.
-NO VUELVAS A ESCRIBIR ese fichero después.
+Guarda el mensaje que ha devuelto el paso 6, en español y sin traducir, en
+`/tmp/caso/respuesta_es.txt`. La traducción al idioma del cliente la hace el paso 8.
 
 ## Paso 8. Guarda el resultado
 
-Usa la skill `guardar-datos-caso`.
-En el informe, `idioma` es el contenido de `/tmp/caso/idioma.txt`.
+Usa la skill `guardar-datos-caso`. Su comando traduce la respuesta al idioma del cliente
+y la sube. NO subas ningún fichero de otra forma.
 
 ## Paso 9. Responde al usuario
 
